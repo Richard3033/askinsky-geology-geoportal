@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Геопортал — Аскинский район</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v9.2.4/ol.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">AG</div>
+    <div class="brand-copy"><div class="eyebrow">ГЕОИНФОРМАЦИОННЫЙ ПРОЕКТ</div><h1>Геологическое строение Аскинского района</h1></div>
+    <nav class="topnav"><a class="active" href="index.html">Карта</a><a href="info.html">О карте</a><a href="about.html">Об авторе</a><a href="https://ru.wikipedia.org/wiki/Аскинский_район" target="_blank" rel="noopener">Район ↗</a></nav>
+    <button id="panelToggle" class="icon-btn" title="Свернуть панель">☰</button>
+  </header>
+  <main class="workspace">
+    <aside id="controlPanel" class="control-panel">
+      <div class="panel-head"><div><div class="eyebrow">УПРАВЛЕНИЕ КАРТОЙ</div><h2>Слои и инструменты</h2></div><span class="live-dot"></span></div>
+      <section class="control-section">
+        <h3>Подложки</h3>
+        <div class="button-grid two">
+          <button class="choice active" data-base="osm">OpenStreetMap</button>
+          <button class="choice" data-base="satellite">Спутник Esri</button>
+        </div>
+        <label class="check-row"><input id="toggleRaster" type="checkbox"><span>Геологический растр (исходный лист)</span></label>
+      </section>
+      <section class="control-section">
+        <h3>Векторные слои</h3>
+        <label class="check-row"><input id="togglePolygons" type="checkbox" checked><span>Геологические полигоны <i class="swatch poly"></i></span></label>
+        <label class="check-row"><input id="toggleLines" type="checkbox" checked><span>Геологические границы <i class="swatch line"></i></span></label>
+        <label class="check-row"><input id="togglePoints" type="checkbox" checked><span>Опорные точки контуров <i class="swatch point">★</i></span></label>
+        <label class="check-row"><input id="toggleDistrict" type="checkbox" checked><span>Граница Аскинского района <i class="swatch district"></i></span></label>
+        <button id="showAllVectors" class="text-btn">Показать все векторы</button>
+      </section>
+      <section class="control-section">
+        <h3>Фильтр геологических контуров</h3>
+        <select id="typeFilter" class="field"><option value="all">Все индексы</option><option value="P2u">P2u</option><option value="P1k">P1k</option><option value="P1ar">P1ar</option><option value="N">N</option><option value="Q">Q</option></select>
+        <label class="check-row compact"><input id="showLabels" type="checkbox" checked><span>Подписи объектов</span></label>
+      </section>
+      <section class="control-section">
+        <h3>Фильтры растра</h3>
+        <label class="range-row"><span>Яркость <b id="brightnessVal">100%</b></span><input id="brightness" type="range" min="50" max="150" value="100"></label>
+        <label class="range-row"><span>Контраст <b id="contrastVal">100%</b></span><input id="contrast" type="range" min="50" max="160" value="100"></label>
+      </section>
+      <section class="control-section">
+        <h3>Оформление полигонов</h3>
+        <label class="range-row"><span>Режим окраски</span><select id="colorMode" class="field"><option value="category">По геологическому индексу</option><option value="manual">Единый цвет</option></select></label>
+        <div class="color-row"><label>Заливка <input id="fillColor" type="color" value="#e5b98b"></label><label>Граница <input id="strokeColor" type="color" value="#d5e0e8"></label></div>
+        <label class="range-row"><span>Непрозрачность заливки <b id="fillOpacityVal">62%</b></span><input id="fillOpacity" type="range" min="5" max="95" value="62"></label>
+        <label class="range-row"><span>Толщина границы <b id="strokeWidthVal">1.5</b></span><input id="strokeWidth" type="range" min="1" max="6" step="0.5" value="1.5"></label>
+      </section>
+      <section class="control-section">
+        <h3>Прозрачность слоя</h3>
+        <select id="opacityLayer" class="field"><option value="polygons">Геологические полигоны</option><option value="lines">Геологические границы</option><option value="points">Опорные точки</option><option value="raster">Геологический растр</option><option value="district">Граница района</option></select>
+        <label class="range-row"><span>Прозрачность <b id="layerOpacityVal">100%</b></span><input id="layerOpacity" type="range" min="0" max="100" value="100"></label>
+      </section>
+      <section class="control-section legend-section">
+        <h3>Легенда геологических индексов</h3>
+        <div id="legend" class="legend-list">
+          <div><i style="background:#c8a596"></i><span>P2u</span></div><div><i style="background:#f3bf8a"></i><span>P1k</span></div><div><i style="background:#f4a45f"></i><span>P1ar</span></div><div><i style="background:#fff0b5"></i><span>N</span></div><div><i style="background:#d8e6d9"></i><span>Q</span></div>
+        </div>
+        <p class="tiny-note">Цвета показывают категории исходного поля <code>tip</code>; расшифровка индексов не добавлялась без легенды исходной карты.</p>
+      </section>
+      <div class="panel-bottom"><span>Выполнил: Гайнатуллин Руслан Айнурович</span><span class="build">Шаблон 30 · OpenLayers</span></div>
+    </aside>
+    <section class="map-wrap">
+      <div id="map" class="map" aria-label="Интерактивная карта Аскинского района"></div>
+      <div id="loading" class="loading"><span class="spinner"></span><span>Загрузка геоданных…</span></div>
+      <div id="popup" class="feature-popup"><button id="popupClose" class="popup-close">×</button><div id="popupContent"></div></div>
+      <div class="map-actions"><button id="zoomDistrict" class="map-action">⌖ Район</button><button id="zoomAll" class="map-action">＋ Все слои</button></div>
+      <div class="map-legend-chip"><span class="legend-star">★</span> Точка — центр геологического контура</div>
+      <div class="map-status"><span id="mousePosition">Координаты: наведите на карту</span><span id="statusText">Геоданные загружаются</span></div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/ol@v9.2.4/dist/ol.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

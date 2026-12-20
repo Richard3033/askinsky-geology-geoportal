@@ -1,0 +1,1 @@
+html,body{height:100%;margin:0;font-family:Arial,sans-serif}header{height:48px;display:flex;align-items:center;gap:16px;padding:0 15px;background:#172b3b;color:#eaf1f5;font-size:13px}header span{flex:1;color:#b9cad5}header a{color:#55cbd0;text-decoration:none}#map{height:calc(100% - 48px);background:#e5eef0}

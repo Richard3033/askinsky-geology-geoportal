@@ -1,0 +1,22 @@
+{
+  "polygon_features": 16,
+  "point_features": 16,
+  "line_features": 48,
+  "district_features": 1,
+  "crs_raster": "EPSG:32640",
+  "raster_size_mb": 6.96,
+  "web_raster_size_mb": 0.58,
+  "polygon_tips": [
+    "N",
+    "P1ar",
+    "P1k",
+    "P2u",
+    "Q"
+  ],
+  "raster_extent_3857": [
+    5831354.170386312,
+    6997999.181544777,
+    6754276.968465335,
+    7719934.403739339
+  ]
+}
