@@ -1,0 +1,77 @@
+{
+  "html_duplicate_ids": [],
+  "js_missing_dom_ids": [],
+  "geology_polygons.geojson_count": 16,
+  "geology_lines.geojson_count": 28,
+  "geology_points.geojson_count": 16,
+  "askinsky_district.geojson_count": 1,
+  "gpkg_tables": [
+    "askinsky_district",
+    "geology_lines",
+    "geology_points",
+    "geology_polygons"
+  ],
+  "web_raster_extent": [
+    5831354.170386312,
+    6997834.403739339,
+    6754454.170386312,
+    7719934.403739339
+  ],
+  "qgis_layer_count": 10,
+  "qgis_layers": [
+    "Google Satellite Hybrid",
+    "полигоны 1",
+    "аскинский район — _openstreetmap",
+    "img042_modified",
+    "Геологические границы (производный слой)",
+    "Опорные точки геологических контуров",
+    "БПЛА — Freetown, DJI Mini 4 Pro, 22.10.2025 (HOT / OAM)",
+    "Landsat GLS — архивный мультиэпохальный сервис (1975–2010)",
+    "Landsat 8 — актуальная мультиспектральная мозаика",
+    "SRTM — цифровая модель рельефа, около 90 м"
+  ],
+  "local_qgis_paths": [
+    [
+      "полигоны 1",
+      "source_qgis/geology_polygons_original.shp"
+    ],
+    [
+      "аскинский район — _openstreetmap",
+      "source_qgis/askinsky_district_original.gpkg"
+    ],
+    [
+      "img042_modified",
+      "data/img042_modified.tif"
+    ],
+    [
+      "Геологические границы (производный слой)",
+      "source_qgis/askinsky_geology_layers.gpkg"
+    ],
+    [
+      "Опорные точки геологических контуров",
+      "source_qgis/askinsky_geology_layers.gpkg"
+    ]
+  ],
+  "exact_colors_qgis_web_legend": {
+    "N": "#FAEE93",
+    "P1ar": "#FA993B",
+    "P1k": "#F8C087",
+    "P2u": "#F7D2A6",
+    "Q": "#DECFA0",
+    "NULL": "#ECEC44"
+  },
+  "qgis_color_categories": {
+    "N": "0",
+    "P1ar": "1",
+    "P1k": "2",
+    "P2u": "3",
+    "Q": "4",
+    "NULL": "5"
+  },
+  "srtm_project_extent": "EPSG:4326 world bounds",
+  "web_required_sources_and_tools": "all present",
+  "copernicus_link": true,
+  "uav_item_id_consistent": "69075f1de47603686de24fe8",
+  "qgis_remote_source_notes": true,
+  "alignment_preview": "present"
+}

@@ -1,0 +1,22 @@
+ВНЕШНИЕ РАСТРОВЫЕ СЛОИ — ПОДКЛЮЧЕНЫ В askinsky_geology_portable.qgz
+
+Откройте askinsky_geology_portable.qgz. Удалённые слои присутствуют в панели слоёв; для их отображения необходимо подключение к интернету.
+
+1. БПЛА — Freetown Urban with Sensitive Areas Blurred; DJI Mini 4 Pro, 22.10.2025, около 4 см/пиксель, CC-BY-4.0.
+OpenAerialMap item: 69075f1de47603686de24fe8
+XYZ: https://tiles.imagery.hotosm.org/raster/collections/openaerialmap/items/69075f1de47603686de24fe8/tiles/WebMercatorQuad/{z}/{x}/{y}?assets=visual&expression=b1;b2;b3&rescale=0,255&nodata=0
+Метаданные: https://hotosm.github.io/mapswipe-locate-tutorials/examples/freetown-solar-panels/
+Территория съёмки — Фритаун, Сьерра-Леоне, не Аскинский район.
+
+2. Landsat GLS — ImageServer: https://landsat2.arcgis.com/arcgis/rest/services/LandsatGLS/MS/ImageServer
+Архив включает эпохи 1975, 1990, 2000, 2005 и 2010; Landsat 4/5/7, 30 м, MSS 60 м. В веб-карте запрошен временной интервал 2010 года. QGIS-подключение открывает ImageServer целиком, поскольку текущий ArcGIS ImageServer provider в QGIS не передаёт временной параметр из источника слоя.
+
+3. Landsat 8 — ImageServer: https://landsat.arcgis.com/arcgis/rest/services/Landsat8_Views/ImageServer
+Глобальный мультиспектральный слой Landsat 8 OLI, 30 м, обновляется ежедневно.
+
+4. SRTM — WMS, слой srtm, 3 arc seconds (~90 м):
+Service: https://geoserver.webservice-energy.org/geoserver/mapserv/ows
+WMS layer: srtm; CRS: EPSG:4326.
+Описание источника: https://www.soda-pro.com/web-services/altitude/srtm-in-a-tile
+
+Google Satellite Hybrid сохранён из исходного проекта QGIS.

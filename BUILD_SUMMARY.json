@@ -1,22 +1,96 @@
 {
-  "polygon_features": 16,
-  "point_features": 16,
-  "line_features": 48,
-  "district_features": 1,
-  "crs_raster": "EPSG:32640",
-  "raster_size_mb": 6.96,
-  "web_raster_size_mb": 0.58,
-  "polygon_tips": [
-    "N",
-    "P1ar",
-    "P1k",
-    "P2u",
-    "Q"
+  "local_polygon_features": 16,
+  "local_geological_internal_boundary_lines": 28,
+  "local_derived_representative_points": 16,
+  "local_askinsky_district_features": 1,
+  "neighboring_districts_removed": true,
+  "exact_qgis_colors": {
+    "N": "#FAEE93",
+    "P1ar": "#FA993B",
+    "P1k": "#F8C087",
+    "P2u": "#F7D2A6",
+    "Q": "#DECFA0",
+    "NULL": "#ECEC44"
+  },
+  "qgis_fill_opacity": 0.355,
+  "qgis_outline": "#232323",
+  "source_geotiff_crs": "EPSG:32640",
+  "source_geotiff_dimensions": [
+    1743,
+    1395
   ],
-  "raster_extent_3857": [
+  "web_raster_crs": "EPSG:3857",
+  "web_raster_dimensions": [
+    3077,
+    2407
+  ],
+  "web_extent_epsg3857": [
     5831354.170386312,
-    6997999.181544777,
-    6754276.968465335,
+    6997834.403739339,
+    6754454.170386312,
     7719934.403739339
-  ]
+  ],
+  "uav": {
+    "source": "HOT / OpenAerialMap",
+    "item_id": "69075f1de47603686de24fe8",
+    "location": "Freetown, Sierra Leone",
+    "sensor": "DJI Mini 4 Pro",
+    "date": "2025-10-22",
+    "resolution_m": 0.04,
+    "license": "CC-BY-4.0",
+    "note": "Separate territory, not Askinsky District."
+  },
+  "remote_layers": [
+    "HOT/OpenAerialMap UAV Freetown",
+    "Landsat GLS multi-epoch ImageServer",
+    "Landsat 8 Views ImageServer",
+    "SRTM WMS 3 arc-seconds"
+  ],
+  "qgis_project_layers": [
+    "Google Satellite Hybrid",
+    "полигоны 1",
+    "аскинский район — _openstreetmap",
+    "img042_modified",
+    "Геологические границы (производный слой)",
+    "Опорные точки геологических контуров",
+    "БПЛА — Freetown, DJI Mini 4 Pro, 22.10.2025 (HOT / OAM)",
+    "Landsat GLS — архивный мультиэпохальный сервис (1975–2010)",
+    "Landsat 8 — актуальная мультиспектральная мозаика",
+    "SRTM — цифровая модель рельефа, около 90 м"
+  ],
+  "browser_tools": [
+    "measure length",
+    "measure area",
+    "draw point",
+    "draw line",
+    "draw polygon",
+    "modify selected features in session",
+    "attribute table",
+    "GeoJSON export"
+  ],
+  "note": "External imagery layers are streamed, not embedded local rasters.",
+  "qgis_srtm_extent_epsg4326": [
+    -180,
+    -90,
+    180,
+    90
+  ],
+  "browser_raster_filters_apply_to": [
+    "geology raster",
+    "Landsat GLS",
+    "Landsat 8",
+    "SRTM",
+    "UAV"
+  ],
+  "verification": {
+    "node_syntax_checked": true,
+    "html_ids_checked": true,
+    "geojson_checked": true,
+    "gpkg_checked": true,
+    "qgz_xml_checked": true,
+    "qgis_gui_open_tested": false,
+    "external_services_live_render_tested": false,
+    "web_raster_reprojected": true,
+    "vector_overlay_visual_check": true
+  }
 }
