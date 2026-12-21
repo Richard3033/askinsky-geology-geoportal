@@ -1,0 +1,25 @@
+{
+  "module": "Геологическое и геоморфологическое картографирование",
+  "entry": "module.html",
+  "integration": "top navigation in index.html, info.html, about.html",
+  "static_checks": {
+    "javascript_syntax": "passed: node --check module.js",
+    "css_parse": "passed: tinycss2; no parse errors",
+    "html_ids": "passed: no duplicate ids; all module.js id references exist",
+    "local_assets": "passed: all local href/src references exist",
+    "geojson": {
+      "geology_polygons.geojson": 16,
+      "geology_lines.geojson": 28,
+      "geology_points.geojson": 16,
+      "askinsky_district.geojson": 1
+    },
+    "quiz": "6 questions with answer checking and feedback",
+    "digitizing": "point, line and polygon draw tools; export to GeoJSON"
+  },
+  "limitations": [
+    "A live browser visual test could not be completed in this environment because navigation to the local test server is blocked by the browser runtime.",
+    "OpenLayers, fonts and XYZ background tiles require internet access.",
+    "User-created geomorphological features are educational digitizing outputs, not field-verified observations or an official geomorphological map.",
+    "The profile diagram is schematic and not measured from a DEM."
+  ]
+}

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Учебно-практический модуль по геологическому и геоморфологическому картографированию на примере Аскинского района Республики Башкортостан.">
+  <title>Учебный модуль — Геологическое и геоморфологическое картографирование</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v9.2.4/ol.css">
+  <link rel="stylesheet" href="module.css">
+</head>
+<body>
+  <header class="module-header">
+    <a class="module-brand" href="index.html" aria-label="Вернуться к геопорталу">
+      <span class="brand-symbol">AG</span>
+      <span><b>ГЕОПОРТАЛ АСКИНСКОГО РАЙОНА</b><small>Учебно-практический раздел</small></span>
+    </a>
+    <nav class="module-nav">
+      <a href="index.html">Карта района</a>
+      <a class="active" href="module.html">Учебный модуль</a>
+      <a href="info.html">О проекте</a>
+    </nav>
+    <a class="back-map" href="index.html">← К геопорталу</a>
+  </header>
+
+  <main>
+    <section class="module-hero">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> УЧЕБНЫЙ МОДУЛЬ · КАРТОГРАФИЯ</div>
+        <h1>Геологическое и<br><em>геоморфологическое</em><br>картографирование</h1>
+        <p class="hero-lead">От чтения геологической карты до самостоятельного выделения форм рельефа в ГИС. Теория, картографические приёмы и интерактивный практикум на материалах Аскинского района.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#map-practice">Перейти к практикуму <span>↘</span></a>
+          <a class="btn-ghost" href="#theory">Изучить основы</a>
+        </div>
+        <div class="hero-meta">
+          <span><b>01</b> Геологическая карта</span>
+          <span><b>02</b> Формы рельефа</span>
+          <span><b>03</b> Работа с геоданными</span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Схематичное изображение геологических слоёв и рельефа">
+        <div class="visual-grid"></div>
+        <svg class="terrain-art" viewBox="0 0 640 480" role="img" aria-label="Схема геологических пластов и рельефа">
+          <defs>
+            <linearGradient id="terrainTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9d1c7"/><stop offset="1" stop-color="#608f88"/></linearGradient>
+            <linearGradient id="layerA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4c28a"/><stop offset="1" stop-color="#ad815c"/></linearGradient>
+            <linearGradient id="layerB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b77a57"/><stop offset="1" stop-color="#724f4c"/></linearGradient>
+            <filter id="soft"><feGaussianBlur stdDeviation="13"/></filter>
+          </defs>
+          <ellipse cx="340" cy="400" rx="240" ry="34" fill="#07151d" opacity=".55" filter="url(#soft)"/>
+          <path d="M50 260 L124 208 L190 224 L268 126 L340 166 L417 96 L490 154 L584 126 L610 292 L545 354 L440 370 L334 344 L228 378 L125 338 Z" fill="url(#layerB)" stroke="#d7a26f" stroke-width="2"/>
+          <path d="M50 260 L124 208 L190 224 L268 126 L340 166 L417 96 L490 154 L584 126 L610 224 L545 274 L440 291 L334 270 L228 304 L125 288 Z" fill="url(#layerA)" stroke="#e8cb9b" stroke-width="2"/>
+          <path d="M50 260 L124 208 L190 224 L268 126 L340 166 L417 96 L490 154 L584 126 L610 177 L545 218 L440 230 L334 211 L228 245 L125 240 Z" fill="url(#terrainTop)" stroke="#d2e7dc" stroke-width="2"/>
+          <path d="M80 250 Q160 185 220 205 T355 148 T520 150 T590 140" fill="none" stroke="#eef7ef" stroke-width="2" stroke-dasharray="5 8" opacity=".85"/>
+          <path d="M78 277 Q168 241 250 260 T425 246 T585 218" fill="none" stroke="#f1d8ae" stroke-width="2" opacity=".8"/>
+          <path d="M90 315 Q190 278 270 298 T440 290 T570 264" fill="none" stroke="#d7b18b" stroke-width="2" opacity=".75"/>
+          <g fill="#f2f6ec" font-family="Roboto,Arial" font-size="13" font-weight="700">
+            <text x="418" y="72">Водораздел</text><path d="M454 78 L425 104" stroke="#f2f6ec" fill="none"/>
+            <text x="476" y="322">Долина</text><path d="M496 310 L472 280" stroke="#f2f6ec" fill="none"/>
+            <text x="35" y="178">Склон</text><path d="M82 184 L119 216" stroke="#f2f6ec" fill="none"/>
+          </g>
+          <g transform="translate(46 390)" fill="none" stroke="#d9e8df" opacity=".7"><path d="M0 0 H150"/><path d="M0 -7 V7 M75 -5 V5 M150 -7 V7"/></g>
+        </svg>
+        <div class="visual-label label-geology"><span></span> Геологическое строение</div>
+        <div class="visual-label label-relief"><span></span> Формы рельефа</div>
+        <div class="visual-note">СХЕМА · НЕ В МАСШТАБЕ</div>
+      </div>
+    </section>
+
+    <section class="learning-strip">
+      <div><span class="strip-icon">⌖</span><b>Цель модуля</b><p>Освоить принципы составления и чтения геологических и геоморфологических карт.</p></div>
+      <div><span class="strip-icon">▤</span><b>Результат обучения</b><p>Уметь различать объекты, выбирать способы изображения и создавать тематические слои.</p></div>
+      <div><span class="strip-icon">⌘</span><b>Практическая основа</b><p>Исходная геологическая карта и векторные данные Аскинского района.</p></div>
+    </section>
+
+    <div class="content-shell">
+      <aside class="contents-nav">
+        <div class="contents-title">СОДЕРЖАНИЕ</div>
+        <a href="#theory" class="contents-link active"><span>01</span> Основные понятия</a>
+        <a href="#comparison" class="contents-link"><span>02</span> Два направления картографирования</a>
+        <a href="#workflow" class="contents-link"><span>03</span> Этапы работ</a>
+        <a href="#legend" class="contents-link"><span>04</span> Легенда и условные знаки</a>
+        <a href="#map-practice" class="contents-link"><span>05</span> Интерактивный практикум</a>
+        <a href="#profile" class="contents-link"><span>06</span> Формы рельефа</a>
+        <a href="#quiz" class="contents-link"><span>07</span> Проверка знаний</a>
+        <a href="#sources" class="contents-link"><span>08</span> Источники и ограничения</a>
+        <div class="contents-progress"><div class="progress-caption"><span>Изучение модуля</span><b id="readingProgress">0%</b></div><div class="progress-track"><i id="progressBar"></i></div></div>
+      </aside>
+
+      <div class="module-content">
+        <section class="module-section" id="theory">
+          <div class="section-kicker">01 / ОСНОВНЫЕ ПОНЯТИЯ</div>
+          <h2>Что изучает тематическое картографирование?</h2>
+          <p class="section-intro">Геологическое и геоморфологическое картографирование описывают разные стороны территории. Первое раскрывает строение и состав земной коры, второе — внешний облик рельефа, его происхождение и развитие.</p>
+          <div class="concept-grid">
+            <article class="concept-card geology-card"><div class="concept-top"><span class="concept-icon">◈</span><span class="concept-tag">ГЕОЛОГИЯ</span></div><h3>Геологическое картографирование</h3><p>Отображение на карте распространения горных пород, их возраста, состава, залегания и геологических структур.</p><ul><li>стратиграфические подразделения;</li><li>литологический состав;</li><li>границы геологических тел;</li><li>разломы, складки и элементы залегания.</li></ul></article>
+            <article class="concept-card geomorph-card"><div class="concept-top"><span class="concept-icon">⌁</span><span class="concept-tag">ГЕОМОРФОЛОГИЯ</span></div><h3>Геоморфологическое картографирование</h3><p>Отображение форм рельефа, их размеров, происхождения, возраста и закономерностей размещения.</p><ul><li>морфография — внешний облик форм;</li><li>морфометрия — количественные параметры;</li><li>генезис — процессы формирования;</li><li>возраст и этапы развития рельефа.</li></ul></article>
+          </div>
+          <div class="note-box"><b>Главное различие.</b> Геологическая карта отвечает на вопрос «из каких пород и структур сложена территория?», а геоморфологическая — «какие формы рельефа здесь существуют и какими процессами они сформированы?» Карты дополняют друг друга, но не заменяют одна другую.</div>
+        </section>
+
+        <section class="module-section" id="comparison">
+          <div class="section-kicker">02 / СРАВНЕНИЕ</div>
+          <h2>Что именно показывают карты?</h2>
+          <div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>Критерий</th><th>Геологическая карта</th><th>Геоморфологическая карта</th></tr></thead><tbody>
+            <tr><th>Основной объект</th><td>Горные породы и геологические структуры</td><td>Формы земной поверхности и комплексы рельефа</td></tr>
+            <tr><th>Классификация</th><td>Возраст, состав, генезис пород, стратиграфия</td><td>Морфография, морфометрия, генезис и возраст форм</td></tr>
+            <tr><th>Полигоны</th><td>Площади распространения геологических комплексов</td><td>Площади форм и генетических комплексов рельефа</td></tr>
+            <tr><th>Линии</th><td>Геологические контакты, разломы, оси складок</td><td>Бровки террас, тальвеги, водоразделы, уступы</td></tr>
+            <tr><th>Точки</th><td>Места наблюдений, обнажения, скважины</td><td>Характерные формы, выходы, точки измерений</td></tr>
+            <tr><th>Источники</th><td>Геологические карты, разрезы, полевые описания, геофизика</td><td>ЦМР, топографические карты, снимки, полевые наблюдения</td></tr>
+          </tbody></table></div>
+          <p class="table-caption">Тип геометрии выбирают по характеру объекта и масштабу карты. Условные знаки должны быть однозначными и раскрытыми в легенде.</p>
+        </section>
+
+        <section class="module-section" id="workflow">
+          <div class="section-kicker">03 / МЕТОДИКА</div>
+          <h2>Последовательность создания тематической карты</h2>
+          <p class="section-intro">Работа начинается не с раскраски объектов, а с постановки задачи, оценки исходных данных и разработки классификации.</p>
+          <div class="workflow">
+            <article><span class="step-number">01</span><div><h3>Постановка задачи</h3><p>Определить цель, территорию, масштаб, назначение и содержание карты.</p></div><span class="step-mark">⌖</span></article>
+            <article><span class="step-number">02</span><div><h3>Сбор и оценка данных</h3><p>Собрать исходные карты, ЦМР, снимки, описания и полевые материалы; проверить дату, точность и систему координат.</p></div><span class="step-mark">▤</span></article>
+            <article><span class="step-number">03</span><div><h3>Выделение объектов</h3><p>Определить границы геологических тел или форм рельефа с учётом масштаба и качества источников.</p></div><span class="step-mark">◇</span></article>
+            <article><span class="step-number">04</span><div><h3>Классификация</h3><p>Сформировать группы по возрасту, составу, происхождению, морфологии и морфометрии.</p></div><span class="step-mark">≋</span></article>
+            <article><span class="step-number">05</span><div><h3>Картографическое оформление</h3><p>Назначить цвета, штриховки, линии и точечные знаки; составить легенду и подписи.</p></div><span class="step-mark">▧</span></article>
+            <article><span class="step-number">06</span><div><h3>Контроль качества</h3><p>Проверить геометрию, топологию, атрибуты, координаты, читаемость и соответствие легенде.</p></div><span class="step-mark">✓</span></article>
+          </div>
+        </section>
+
+        <section class="module-section" id="legend">
+          <div class="section-kicker">04 / КАРТОГРАФИЧЕСКОЕ ОФОРМЛЕНИЕ</div>
+          <h2>Легенда и условные обозначения</h2>
+          <p class="section-intro">Легенда связывает графический знак с содержанием карты. Ниже показаны действительные категории геологического слоя проекта и отдельная учебная схема для геоморфологических объектов.</p>
+          <div class="legend-switch" role="tablist" aria-label="Выбор легенды"><button class="legend-tab active" data-legend="geo" role="tab" aria-selected="true">Геологическая легенда проекта</button><button class="legend-tab" data-legend="morph" role="tab" aria-selected="false">Учебная геоморфологическая схема</button></div>
+          <div id="geoLegendPanel" class="legend-panel active" role="tabpanel">
+            <div class="legend-items">
+              <div><i style="--swatch:#FAEE93"></i><b>N</b><code>#FAEE93</code></div>
+              <div><i style="--swatch:#FA993B"></i><b>P1ar</b><code>#FA993B</code></div>
+              <div><i style="--swatch:#F8C087"></i><b>P1k</b><code>#F8C087</code></div>
+              <div><i style="--swatch:#F7D2A6"></i><b>P2u</b><code>#F7D2A6</code></div>
+              <div><i style="--swatch:#DECFA0"></i><b>Q</b><code>#DECFA0</code></div>
+              <div><i style="--swatch:#ECEC44"></i><b>NULL</b><code>#ECEC44</code></div>
+            </div>
+            <p class="legend-footnote">Эти обозначения и цвета перенесены из исходной категоризированной символики QGIS. Расшифровка возрастных индексов не расширяется без исходной легенды геологической карты.</p>
+          </div>
+          <div id="morphLegendPanel" class="legend-panel" role="tabpanel" hidden>
+            <div class="legend-items morph-legend-items">
+              <div><i style="--swatch:#5B9EC6"></i><b>Флювиальные формы</b><code>долины, террасы</code></div>
+              <div><i style="--swatch:#C68D55"></i><b>Денудационные формы</b><code>склоны, уступы</code></div>
+              <div><i style="--swatch:#62A99B"></i><b>Карстовые формы</b><code>воронки, котловины</code></div>
+              <div><i style="--swatch:#9B8BBF"></i><b>Водораздельные формы</b><code>гребни, водоразделы</code></div>
+              <div><i style="--swatch:#A5A9AD"></i><b>Антропогенные формы</b><code>карьеры, насыпи</code></div>
+            </div>
+            <p class="legend-footnote">Это учебная классификационная схема, а не утверждённая легенда геоморфологической карты Аскинского района. Конкретный состав классов выбирают под задачу, масштаб и данные исследования.</p>
+          </div>
+          <div class="geometry-key"><span><i class="geom polygon"></i> Площадной объект</span><span><i class="geom line"></i> Линейный объект</span><span><i class="geom point"></i> Точечный объект</span></div>
+        </section>
+
+        <section class="module-section map-practice-section" id="map-practice">
+          <div class="section-kicker">05 / ИНТЕРАКТИВНЫЙ ПРАКТИКУМ</div>
+          <h2>Работа с геологической основой и рельефом</h2>
+          <p class="section-intro">Изучи исходные геологические контуры Аскинского района, переключай слои и оцифровывай учебные формы рельефа. Созданные объекты можно выгрузить в GeoJSON и открыть в QGIS.</p>
+          <div class="practice-grid">
+            <div class="map-column">
+              <div class="map-toolbar">
+                <div class="map-title"><span class="map-live"></span><div><b>Картографическая лаборатория</b><small>Аскинский район · Республика Башкортостан</small></div></div>
+                <button id="zoomStudyArea" class="small-btn">⌖ К району</button>
+              </div>
+              <div id="studyMap" class="study-map" aria-label="Интерактивная учебная карта"></div>
+              <div class="map-bottomline"><span id="mapCoordinates">Координаты: наведите курсор</span><span id="mapStatus">Загрузка пространственных данных…</span></div>
+            </div>
+            <aside class="map-controls">
+              <div class="control-block"><h3>Подложка</h3><div class="base-select"><button class="base-choice active" data-base="topo">Топографическая</button><button class="base-choice" data-base="osm">OSM</button><button class="base-choice" data-base="sat">Спутник</button></div></div>
+              <div class="control-block"><h3>Слои карты</h3>
+                <label class="module-check"><input type="checkbox" id="showGeology" checked><span class="check-swatch geology-swatch"></span> Геологические полигоны</label>
+                <label class="module-check"><input type="checkbox" id="showBoundaries" checked><span class="check-swatch boundary-swatch"></span> Геологические границы</label>
+                <label class="module-check"><input type="checkbox" id="showControlPoints"><span class="check-swatch point-swatch"></span> Опорные точки</label>
+                <label class="module-check"><input type="checkbox" id="showDistrict" checked><span class="check-swatch district-swatch"></span> Граница района</label>
+                <label class="module-check"><input type="checkbox" id="showGeologyRaster"><span class="check-swatch raster-swatch"></span> Скан геологической карты</label>
+              </div>
+              <div class="control-block draw-block"><h3>Оцифровка форм рельефа</h3>
+                <label class="field-label" for="landformType">Тип формы</label>
+                <select id="landformType" class="module-field"><option value="Долина / тальвег" data-kind="line">Долина / тальвег (линия)</option><option value="Водораздел / гребень" data-kind="line">Водораздел / гребень (линия)</option><option value="Бровка уступа" data-kind="line">Бровка уступа (линия)</option><option value="Речная терраса" data-kind="polygon">Речная терраса (полигон)</option><option value="Склоновая поверхность" data-kind="polygon">Склоновая поверхность (полигон)</option><option value="Карстовая воронка" data-kind="point">Карстовая воронка (точка)</option><option value="Обнажение / выход породы" data-kind="point">Обнажение / выход породы (точка)</option><option value="Антропогенная форма" data-kind="polygon">Антропогенная форма (полигон)</option></select>
+                <label class="field-label" for="landformGenesis">Генезис</label>
+                <select id="landformGenesis" class="module-field"><option>Флювиальный</option><option>Денудационный</option><option>Карстовый</option><option>Структурно-обусловленный</option><option>Антропогенный</option><option>Не установлен</option></select>
+                <label class="field-label" for="landformNote">Примечание</label>
+                <input id="landformNote" class="module-field" type="text" placeholder="Например: выраженная бровка террасы">
+                <div class="draw-actions"><button id="startDigitize" class="draw-btn">＋ Начать оцифровку</button><button id="cancelDigitize" class="subtle-btn" disabled>Отмена</button></div>
+                <p class="draw-hint" id="drawHint">Выбери тип формы, затем нажми «Начать оцифровку» и нанеси объект на карту.</p>
+                <div class="draw-actions"><button id="exportGeomorph" class="subtle-btn">Экспорт GeoJSON ↓</button><button id="clearGeomorph" class="subtle-btn">Удалить эскизы</button></div>
+              </div>
+              <div class="control-block"><h3>Легенда объектов практикума</h3><div class="mini-legend"><span><i class="mini-line"></i> Линии</span><span><i class="mini-poly"></i> Полигоны</span><span><i class="mini-point"></i> Точки</span></div></div>
+            </aside>
+          </div>
+          <div class="map-disclaimer"><b>Методическое примечание.</b> Геологические объекты и цвета загружены из исходных данных проекта. Геоморфологические объекты, которые ты создаёшь в практикуме, являются учебной оцифровкой пользователя; они не представлены как подтверждённые полевые измерения или готовая официальная геоморфологическая съёмка. Для обоснованного выделения форм рельефа необходимо анализировать ЦМР, топографическую основу, снимки и полевые данные.</div>
+          <div class="practice-checklist">
+            <h3>Практическое задание</h3>
+            <p>Выполни последовательность и отметь завершённые действия.</p>
+            <label><input type="checkbox"> Включи топографическую подложку и изучи общий рисунок долин и водоразделов.</label>
+            <label><input type="checkbox"> Включи геологические полигоны и сравни их границы с формами поверхности.</label>
+            <label><input type="checkbox"> Выбери один линейный элемент рельефа и оцифруй его.</label>
+            <label><input type="checkbox"> Добавь площадную или точечную форму рельефа.</label>
+            <label><input type="checkbox"> Экспортируй результат в GeoJSON и открой его в QGIS.</label>
+          </div>
+        </section>
+
+        <section class="module-section" id="profile">
+          <div class="section-kicker">06 / МОРФОЛОГИЯ И МОРФОМЕТРИЯ</div>
+          <h2>Как читать поперечный профиль рельефа</h2>
+          <p class="section-intro">Профиль помогает связать отдельные формы в единую последовательность от водораздела к долине. При реальном анализе его строят по цифровой модели рельефа или топографической карте.</p>
+          <div class="profile-card">
+            <div class="profile-head"><div><b>Учебная схема поперечного профиля</b><small>Схематическое изображение · не фактический профиль Аскинского района</small></div><span class="profile-badge">МОРФОЛОГИЯ</span></div>
+            <svg viewBox="0 0 900 310" class="profile-svg" role="img" aria-label="Схематичный поперечный профиль рельефа от водораздела к долине">
+              <defs><linearGradient id="profileFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#83b7a4" stop-opacity=".55"/><stop offset="1" stop-color="#83b7a4" stop-opacity=".05"/></linearGradient></defs>
+              <g class="profile-grid"><path d="M70 45 H850 M70 105 H850 M70 165 H850 M70 225 H850"/><path d="M70 35 V245 M265 35 V245 M460 35 V245 M655 35 V245 M850 35 V245"/></g>
+              <path d="M70 72 C130 66 164 82 218 96 S300 145 355 166 S430 190 470 214 S520 221 556 209 S620 178 662 165 S740 154 785 170 S825 193 850 198 L850 245 L70 245 Z" fill="url(#profileFill)"/>
+              <path d="M70 72 C130 66 164 82 218 96 S300 145 355 166 S430 190 470 214 S520 221 556 209 S620 178 662 165 S740 154 785 170 S825 193 850 198" fill="none" stroke="#79b6a1" stroke-width="4" stroke-linecap="round"/>
+              <g class="profile-points"><circle cx="110" cy="73" r="5"/><circle cx="355" cy="166" r="5"/><circle cx="510" cy="217" r="5"/><circle cx="760" cy="163" r="5"/></g>
+              <g class="profile-labels"><text x="93" y="48">Водораздел</text><text x="295" y="138">Верхняя часть склона</text><text x="450" y="270">Днище долины</text><text x="710" y="137">Террасовая площадка</text></g>
+              <g class="profile-axis"><path d="M70 245 H850"/><text x="72" y="292">Условное расстояние</text><text x="7" y="25">Относительная высота</text></g>
+            </svg>
+            <div class="profile-insights"><div><b>Морфография</b><span>Форма и очертания поверхности.</span></div><div><b>Морфометрия</b><span>Высота, уклон, длина, расчленённость.</span></div><div><b>Генезис</b><span>Процесс, сформировавший форму.</span></div></div>
+          </div>
+          <div class="note-box subtle-note"><b>Важно для анализа.</b> По одному изображению рельефа нельзя надёжно устанавливать генезис формы. Вывод сопоставляют с геологическим строением, гидросетью, ЦМР, снимками и полевыми наблюдениями.</div>
+        </section>
+
+        <section class="module-section" id="quiz">
+          <div class="section-kicker">07 / САМОПРОВЕРКА</div>
+          <h2>Проверь, как усвоен материал</h2>
+          <p class="section-intro">Выбери один ответ на каждый вопрос. После проверки появится результат и пояснения.</p>
+          <form id="quizForm" class="quiz-form">
+            <fieldset data-answer="1"><legend><span>01</span> Что является главным содержанием геологической карты?</legend><label><input type="radio" name="q1" value="0"> Только современные формы рельефа</label><label><input type="radio" name="q1" value="1"> Распространение, состав и возраст горных пород и геологических структур</label><label><input type="radio" name="q1" value="2"> Только густота речной сети</label><p class="quiz-explain">Геологическая карта отражает геологическое строение: породы, их возраст, состав, контакты и структуры.</p></fieldset>
+            <fieldset data-answer="2"><legend><span>02</span> Что в первую очередь характеризует морфометрия?</legend><label><input type="radio" name="q2" value="0"> Химический состав пород</label><label><input type="radio" name="q2" value="1"> Возраст магматических комплексов</label><label><input type="radio" name="q2" value="2"> Количественные характеристики рельефа: высоту, уклон, расчленённость</label><p class="quiz-explain">Морфометрия описывает измеряемые параметры форм рельефа.</p></fieldset>
+            <fieldset data-answer="0"><legend><span>03</span> Какой источник особенно важен для анализа уклонов?</legend><label><input type="radio" name="q3" value="0"> Цифровая модель рельефа</label><label><input type="radio" name="q3" value="1"> Только геологическая легенда</label><label><input type="radio" name="q3" value="2"> Список населённых пунктов</label><p class="quiz-explain">ЦМР позволяет рассчитывать уклон, экспозицию, относительные высоты и другие морфометрические показатели.</p></fieldset>
+            <fieldset data-answer="1"><legend><span>04</span> Какая геометрия лучше подходит для площадной формы рельефа?</legend><label><input type="radio" name="q4" value="0"> Точка</label><label><input type="radio" name="q4" value="1"> Полигон</label><label><input type="radio" name="q4" value="2"> Текстовая подпись без геометрии</label><p class="quiz-explain">Площадные формы (например, террасовые поверхности или котловины) обычно выделяют полигонами.</p></fieldset>
+            <fieldset data-answer="2"><legend><span>05</span> Что означает генезис формы рельефа?</legend><label><input type="radio" name="q5" value="0"> Её цвет на карте</label><label><input type="radio" name="q5" value="1"> Масштаб исходной карты</label><label><input type="radio" name="q5" value="2"> Происхождение и процессы формирования</label><p class="quiz-explain">Генезис показывает, какими процессами и в каких условиях сформирована форма.</p></fieldset>
+            <fieldset data-answer="0"><legend><span>06</span> Зачем геологическую и геоморфологическую карты сопоставляют?</legend><label><input type="radio" name="q6" value="0"> Чтобы анализировать связь пород, структур и форм рельефа</label><label><input type="radio" name="q6" value="1"> Чтобы заменить одну карту другой</label><label><input type="radio" name="q6" value="2"> Только для увеличения числа цветов</label><p class="quiz-explain">Геологическое строение влияет на устойчивость пород и развитие рельефа, но для вывода нужны дополнительные данные.</p></fieldset>
+            <div class="quiz-actions"><button type="submit" class="btn-primary">Проверить ответы</button><button type="reset" id="resetQuiz" class="subtle-btn">Сбросить</button><span id="quizResult" aria-live="polite">Ответь на 6 вопросов</span></div>
+          </form>
+        </section>
+
+        <section class="module-section" id="sources">
+          <div class="section-kicker">08 / ИСТОЧНИКИ И ОГРАНИЧЕНИЯ</div>
+          <h2>Данные, методика и ответственность картографа</h2>
+          <div class="source-grid">
+            <a href="https://docs.qgis.org/latest/ru/docs/user_manual/" target="_blank" rel="noopener"><b>Документация QGIS</b><span>Работа с векторными и растровыми слоями, оформление, анализ и экспорт.</span><i>Открыть источник ↗</i></a>
+            <a href="https://openlayers.org/en/latest/apidoc/" target="_blank" rel="noopener"><b>Документация OpenLayers</b><span>Отображение тематических слоёв, векторная оцифровка и интерактивные карты.</span><i>Открыть источник ↗</i></a>
+            <a href="https://openaerialmap.org/" target="_blank" rel="noopener"><b>OpenAerialMap / HOT</b><span>Каталог открытых аэро- и беспилотных изображений с метаданными.</span><i>Открыть источник ↗</i></a>
+            <a href="https://browser.dataspace.copernicus.eu/" target="_blank" rel="noopener"><b>Copernicus Browser</b><span>Поиск и просмотр спутниковых данных Sentinel и других продуктов Copernicus.</span><i>Открыть источник ↗</i></a>
+          </div>
+          <div class="source-note"><b>Ограничения учебного набора.</b> Геологические полигоны и цветовая палитра взяты из переданного проекта QGIS. В исходных материалах не было отдельной готовой геоморфологической карты и полевых наблюдений по формам рельефа. Поэтому модуль обучает методике и позволяет создать собственный учебный слой; он не заявляет, что такой слой уже является официальным или полевым геоморфологическим картированием.</div>
+        </section>
+
+        <footer class="module-footer"><div><b>Гайнатуллин Руслан Айнурович</b><span>Учебно-практический модуль по геологическому и геоморфологическому картографированию</span></div><a href="index.html">Вернуться к геопорталу ↑</a></footer>
+      </div>
+    </div>
+  </main>
+  <div id="mapPopup" class="map-popup" aria-live="polite"><button id="closeMapPopup" aria-label="Закрыть">×</button><div id="mapPopupContent"></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/ol@v9.2.4/dist/ol.js"></script>
+  <script src="module.js"></script>
+</body>
+</html>

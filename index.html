@@ -12,7 +12,7 @@
   <header class="topbar">
     <div class="brand-mark">AG</div>
     <div class="brand-copy"><div class="eyebrow">ГЕОИНФОРМАЦИОННЫЙ ПРОЕКТ</div><h1>Геологическое строение Аскинского района</h1></div>
-    <nav class="topnav"><a class="active" href="index.html">Карта</a><a href="info.html">О карте</a><a href="about.html">Об авторе</a><a href="https://ru.wikipedia.org/wiki/Аскинский_район" target="_blank" rel="noopener">Район ↗</a></nav>
+    <nav class="topnav"><a class="active" href="index.html">Карта</a><a href="module.html">Учебный модуль</a><a href="info.html">О карте</a><a href="about.html">Об авторе</a></nav>
     <button id="panelToggle" class="icon-btn" title="Свернуть панель">☰</button>
   </header>
   <main class="workspace">
@@ -25,7 +25,7 @@
           <button class="choice" data-base="google">Google Hybrid</button>
           <button class="choice" data-base="satellite">Esri</button>
         </div>
-        <label class="check-row"><input id="toggleRaster" type="checkbox"><span>Геологический растр img042_modified</span></label>
+        <label class="check-row"><input id="toggleRaster" type="checkbox" checked><span>Геологический растр img042_modified</span></label>
       </section>
       <section class="control-section">
         <h3>Исходные векторные слои</h3>
@@ -43,9 +43,10 @@
         <p class="tiny-note">Беспилотная съёмка Freetown Urban with Sensitive Areas Blurred: DJI Mini 4 Pro, 22.10.2025, около 4 см/пиксель, CC-BY-4.0. Это отдельная территория, не Аскинский район. Источник HOT/OpenAerialMap.</p>
         <label class="check-row"><input id="toggleLandsat2010" type="checkbox"><span>Landsat GLS — архивные эпохи, включая 2010 (30 м)</span></label>
         <label class="check-row"><input id="toggleLandsatCurrent" type="checkbox"><span>Landsat 8 — актуальная мозаика (30 м)</span></label>
+        <label class="check-row"><input id="toggleSentinel" type="checkbox"><span>Sentinel-2 — мозаика (10 м)</span></label>
         <label class="check-row"><input id="toggleSrtm" type="checkbox"><span>SRTM — цифровая модель рельефа (~90 м)</span></label>
         <button id="openCopernicus" class="text-btn">Открыть Copernicus Browser для Аскино ↗</button>
-        <p class="tiny-note">Landsat и SRTM подключены как внешние растровые сервисы. Они требуют интернет-подключения; исходные сервисы и даты описаны на странице «О карте».</p>
+        <p class="tiny-note">Landsat, Sentinel-2 и SRTM подключены как внешние растровые сервисы. Они требуют интернет-подключения; исходные сервисы и даты описаны на странице «О карте».</p>
       </section>
       <section class="control-section">
         <h3>Фильтр геологических контуров</h3>
@@ -67,7 +68,7 @@
       <section class="control-section">
         <h3>Прозрачность слоя</h3>
         <select id="opacityLayer" class="field">
-          <option value="polygons">Геологические полигоны</option><option value="lines">Геологические границы</option><option value="points">Опорные точки</option><option value="raster">Геологический растр</option><option value="district">Граница района</option><option value="uav">Слой БПЛА</option><option value="landsat2010">Landsat GLS 2010</option><option value="landsatCurrent">Landsat 8</option><option value="srtm">SRTM</option><option value="drawings">Пользовательские объекты</option>
+          <option value="polygons">Геологические полигоны</option><option value="lines">Геологические границы</option><option value="points">Опорные точки</option><option value="raster">Геологический растр</option><option value="district">Граница района</option><option value="uav">Слой БПЛА</option><option value="landsat2010">Landsat GLS 2010</option><option value="landsatCurrent">Landsat 8</option><option value="sentinel">Sentinel-2</option><option value="srtm">SRTM</option><option value="drawings">Пользовательские объекты</option>
         </select>
         <label class="range-row"><span>Прозрачность <b id="layerOpacityVal">100%</b></span><input id="layerOpacity" type="range" min="0" max="100" value="100"></label>
       </section>
@@ -118,6 +119,24 @@
     </aside>
     <section class="map-wrap">
       <div id="map" class="map" aria-label="Интерактивная карта Аскинского района"></div>
+      <section id="quickLayerPanel" class="quick-layer-panel" aria-label="Быстрое управление растровыми и векторными слоями">
+        <div class="quick-layer-title">Растровые слои</div>
+        <div class="quick-layer-list" role="group" aria-label="Растровые слои">
+          <button type="button" class="quick-layer-button is-active" data-raster-key="geology" aria-pressed="true" title="Геологический растр из проекта QGIS">img042_modified.tif</button>
+          <button type="button" class="quick-layer-button" data-raster-key="uav" aria-pressed="false" title="Беспилотная съёмка DJI Mini 4 Pro, Фритаун, HOT/OpenAerialMap">БПЛА · DJI Mini 4 Pro</button>
+          <button type="button" class="quick-layer-button" data-raster-key="landsat2010" aria-pressed="false" title="Архивная мозаика Landsat GLS, эпоха 2010">Landsat GLS 2010</button>
+          <button type="button" class="quick-layer-button" data-raster-key="landsatCurrent" aria-pressed="false" title="Мозаика Landsat 8">Landsat 8</button>
+          <button type="button" class="quick-layer-button" data-raster-key="sentinel" aria-pressed="false" title="Sentinel-2, сервис изображений Esri / Copernicus / ESA">Sentinel-2</button>
+          <button type="button" class="quick-layer-button" data-raster-key="srtm" aria-pressed="false" title="Цифровая модель рельефа SRTM">SRTM</button>
+        </div>
+        <div class="quick-vector-title">Векторные слои</div>
+        <div class="quick-layer-list" role="group" aria-label="Векторные слои">
+          <button type="button" class="quick-layer-button quick-vector-button is-active" data-vector-key="points" aria-pressed="true">Точки</button>
+          <button type="button" class="quick-layer-button quick-vector-button is-active" data-vector-key="lines" aria-pressed="true">Линии</button>
+          <button type="button" class="quick-layer-button quick-vector-button is-active" data-vector-key="polygons" aria-pressed="true">Полигоны</button>
+          <button type="button" id="clearQuickVectors" class="quick-layer-button quick-clear-button" title="Скрыть точки, линии и полигоны. Исходные данные не удаляются.">Очистить векторы</button>
+        </div>
+      </section>
       <div id="loading" class="loading"><span class="spinner"></span><span>Загрузка исходных геоданных…</span></div>
       <div id="attributeModal" class="attribute-modal"><div class="attribute-modal-card"><div class="attribute-modal-head"><div><h3 id="attributeModalTitle">Таблица атрибутов</h3><p id="attributeTableCount"></p></div><button id="attributeModalClose" class="popup-close" aria-label="Закрыть">×</button></div><div class="attribute-table-scroll"><table class="attribute-table"><thead id="attributeTableHead"></thead><tbody id="attributeTableBody"></tbody></table></div></div></div>
       <div id="popup" class="feature-popup"><button id="popupClose" class="popup-close">×</button><div id="popupContent"></div></div>

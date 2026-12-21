@@ -54,7 +54,7 @@
     className: 'raster-render-layer',
     source: new ol.source.ImageStatic({
       url: 'data/geology_sheet.webp', imageExtent: RASTER_EXTENT, projection: 'EPSG:3857'
-    }), visible: false, opacity: 1, title: 'Геологический растр img042_modified'
+    }), visible: true, opacity: 1, title: 'Геологический растр img042_modified'
   });
 
   // Historical Landsat GLS epoch ~2010, 30 m; rendered by Esri ImageServer.
@@ -77,6 +77,18 @@
       params: { renderingRule: JSON.stringify({ rasterFunction: 'Natural Color with DRA' }) },
       ratio: 1, crossOrigin: 'anonymous'
     }), visible: false, opacity: 1, title: 'Landsat 8 — актуальная мозаика'
+  });
+
+  // Sentinel-2 multispectral imagery service (10/20/60 m), sourced from Copernicus / ESA and updated daily.
+  // Public ArcGIS ImageServer; natural-colour RGB uses bands 4, 3, 2 with DRA.
+  const sentinel = new ol.layer.Image({
+    className: 'raster-render-layer',
+    source: new ol.source.ImageArcGISRest({
+      url: 'https://sentinel.arcgis.com/arcgis/rest/services/Sentinel2/ImageServer',
+      params: { renderingRule: JSON.stringify({ rasterFunction: 'Natural Color with DRA' }) },
+      ratio: 1, crossOrigin: 'anonymous',
+      attributions: 'Source: Esri, European Commission, European Space Agency, Amazon Web Services'
+    }), visible: false, opacity: 1, title: 'Sentinel-2 — глобальный сервис (10 м)'
   });
 
   // SRTM global DEM WMS. The documented service supplies 3 arc-second data (~90 m) worldwide.
@@ -184,7 +196,7 @@
 
   const map = new ol.Map({
     target: 'map',
-    layers: [osm, googleHybrid, satellite, geologyRaster, srtm, landsat2010, landsatCurrent, uav, polygons, lines, points, district, measureLayer, drawingLayer],
+    layers: [osm, googleHybrid, satellite, geologyRaster, srtm, landsat2010, landsatCurrent, sentinel, uav, polygons, lines, points, district, measureLayer, drawingLayer],
     overlays: [popupOverlay],
     view: new ol.View({ center: ASKINSKY_CENTER, zoom: 8, minZoom: 3, maxZoom: 20 })
   });
@@ -231,28 +243,87 @@
 
   const layerByKey = {
     polygons, lines, points, raster: geologyRaster, district,
-    uav, landsat2010, landsatCurrent, srtm, drawings: drawingLayer
+    uav, landsat2010, landsatCurrent, sentinel, srtm, drawings: drawingLayer
   };
-  const toggleMap = {
+  const vectorToggleMap = {
     togglePolygons: polygons, toggleLines: lines, togglePoints: points,
-    toggleDistrict: district, toggleLandsat2010: landsat2010,
-    toggleLandsatCurrent: landsatCurrent, toggleSrtm: srtm
+    toggleDistrict: district
   };
-  Object.entries(toggleMap).forEach(([id, layer]) => $(id).addEventListener('change', e => {
+  Object.entries(vectorToggleMap).forEach(([id, layer]) => $(id).addEventListener('change', e => {
     layer.setVisible(e.target.checked);
+    syncQuickVectorControls();
     updateStatus(`${layer.get('title')}: ${e.target.checked ? 'включён' : 'выключен'}`);
   }));
-  $('toggleRaster').addEventListener('change', e => {
-    geologyRaster.setVisible(e.target.checked);
-    updateStatus(`Исходный геологический растр ${e.target.checked ? 'включён' : 'выключен'}`);
+
+  const rasterLayers = {
+    geology: geologyRaster, uav, landsat2010, landsatCurrent, sentinel, srtm
+  };
+  const rasterCheckboxes = {
+    geology: 'toggleRaster', uav: 'toggleUav', landsat2010: 'toggleLandsat2010',
+    landsatCurrent: 'toggleLandsatCurrent', sentinel: 'toggleSentinel', srtm: 'toggleSrtm'
+  };
+  function syncQuickRasterControls() {
+    document.querySelectorAll('[data-raster-key]').forEach(button => {
+      const active = !!rasterLayers[button.dataset.rasterKey]?.getVisible();
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    Object.entries(rasterCheckboxes).forEach(([key, id]) => {
+      const box = $(id);
+      if (box) box.checked = !!rasterLayers[key].getVisible();
+    });
+  }
+  function setRasterLayer(key, visible, moveToLayer = true) {
+    if (!rasterLayers[key]) return;
+    if (visible) {
+      // Raster controls are mutually exclusive, as in the teacher's reference panel.
+      Object.entries(rasterLayers).forEach(([otherKey, layer]) => layer.setVisible(otherKey === key));
+    } else {
+      rasterLayers[key].setVisible(false);
+    }
+    syncQuickRasterControls();
+    if (moveToLayer && ((visible && key !== 'uav') || (!visible && key === 'uav'))) {
+      if (visible && key === 'uav') {
+        map.getView().animate({ center: FREENETOWN_CENTER, zoom: 14, duration: 650 });
+      } else if (district.getSource().getFeatures().length) {
+        fitDistrict();
+      }
+    }
+    updateStatus(visible ? `Растровый слой включён: ${rasterLayers[key].get('title')}` : `Растровый слой выключен: ${rasterLayers[key].get('title')}`);
+  }
+  document.querySelectorAll('[data-raster-key]').forEach(button => button.addEventListener('click', () => {
+    const key = button.dataset.rasterKey;
+    setRasterLayer(key, !rasterLayers[key].getVisible());
+  }));
+  Object.entries(rasterCheckboxes).forEach(([key, id]) => {
+    $(id).addEventListener('change', e => setRasterLayer(key, e.target.checked));
   });
-  $('toggleUav').addEventListener('change', e => {
-    uav.setVisible(e.target.checked);
-    if (e.target.checked) {
-      map.getView().animate({ center: FREENETOWN_CENTER, zoom: 14, duration: 650 });
-      updateStatus('БПЛА: Фритаун, Сьерра-Леоне — HOT/OpenAerialMap, 2025');
-    } else updateStatus('Слой БПЛА выключен');
+
+  const vectorLayers = { points, lines, polygons };
+  const vectorCheckboxes = { points: 'togglePoints', lines: 'toggleLines', polygons: 'togglePolygons' };
+  function syncQuickVectorControls() {
+    document.querySelectorAll('[data-vector-key]').forEach(button => {
+      const active = !!vectorLayers[button.dataset.vectorKey]?.getVisible();
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    Object.entries(vectorCheckboxes).forEach(([key, id]) => { $(id).checked = vectorLayers[key].getVisible(); });
+  }
+  document.querySelectorAll('[data-vector-key]').forEach(button => button.addEventListener('click', () => {
+    const key = button.dataset.vectorKey;
+    vectorLayers[key].setVisible(!vectorLayers[key].getVisible());
+    syncQuickVectorControls();
+    updateStatus(`${key === 'points' ? 'Точечный' : key === 'lines' ? 'Линейный' : 'Полигональный'} слой ${vectorLayers[key].getVisible() ? 'включён' : 'выключен'}`);
+  }));
+  $('clearQuickVectors').addEventListener('click', () => {
+    Object.values(vectorLayers).forEach(layer => layer.setVisible(false));
+    district.setVisible(false);
+    $('toggleDistrict').checked = false;
+    syncQuickVectorControls();
+    updateStatus('Все векторные слои скрыты. Исходные объекты и данные сохранены.');
   });
+  syncQuickRasterControls();
+  syncQuickVectorControls();
 
   document.querySelectorAll('[data-base]').forEach(btn => btn.addEventListener('click', () => {
     const base = btn.dataset.base;
@@ -266,6 +337,7 @@
   $('showAllVectors').addEventListener('click', () => {
     [polygons, lines, points, district].forEach(layer => layer.setVisible(true));
     ['togglePolygons','toggleLines','togglePoints','toggleDistrict'].forEach(id => $(id).checked = true);
+    syncQuickVectorControls();
     updateStatus('Векторные слои включены');
   });
   $('showLabels').addEventListener('change', e => { state.labels = e.target.checked; refreshStyles(); });
@@ -403,11 +475,7 @@
   $('attributeModalClose').addEventListener('click', () => $('attributeModal').classList.remove('visible'));
   $('attributeModal').addEventListener('click', e => { if (e.target === $('attributeModal')) $('attributeModal').classList.remove('visible'); });
   $('zoomDistrict').addEventListener('click', () => fitDistrict());
-  $('zoomUav').addEventListener('click', () => {
-    $('toggleUav').checked = true; uav.setVisible(true);
-    map.getView().animate({ center: FREENETOWN_CENTER, zoom: 14, duration: 650 });
-    updateStatus('Показана беспилотная съёмка Фритауна, Сьерра-Леоне');
-  });
+  $('zoomUav').addEventListener('click', () => setRasterLayer('uav', true));
   $('openCopernicus').addEventListener('click', () => window.open(COPERNICUS_URL, '_blank', 'noopener'));
   $('zoomAll').addEventListener('click', () => {
     const ext = polygons.getSource().getExtent();
@@ -425,7 +493,7 @@
   }
 
   // Report errors from external services without blocking the local vector data.
-  [uav, landsat2010, landsatCurrent, srtm, googleHybrid, satellite].forEach(layer => {
+  [uav, landsat2010, landsatCurrent, sentinel, srtm, googleHybrid, satellite].forEach(layer => {
     const source = layer.getSource();
     if (source && source.on) {
       source.on('tileloaderror', () => updateStatus(`Внешний источник временно не отвечает: ${layer.get('title')}`));

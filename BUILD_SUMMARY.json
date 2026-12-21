@@ -44,7 +44,8 @@
     "HOT/OpenAerialMap UAV Freetown",
     "Landsat GLS multi-epoch ImageServer",
     "Landsat 8 Views ImageServer",
-    "SRTM WMS 3 arc-seconds"
+    "SRTM WMS 3 arc-seconds",
+    "Sentinel-2 ArcGIS ImageServer (10/20/60 m)"
   ],
   "qgis_project_layers": [
     "Google Satellite Hybrid",
@@ -91,6 +92,44 @@
     "qgis_gui_open_tested": false,
     "external_services_live_render_tested": false,
     "web_raster_reprojected": true,
-    "vector_overlay_visual_check": true
+    "vector_overlay_visual_check": true,
+    "quick_panel_ids_checked": true,
+    "sentinel_service_checked_by_metadata": true,
+    "quick_panel_structure_checked": true,
+    "raster_vector_button_keys_checked": true,
+    "sentinel_layer_added": true
+  },
+  "version": "6",
+  "quick_layer_panel": {
+    "inspired_by": "teacher WebMaps screenshot",
+    "position": "floating top-left map overlay",
+    "raster_controls": [
+      "img042_modified.tif",
+      "UAV HOT / Freetown",
+      "Landsat GLS 2010",
+      "Landsat 8",
+      "Sentinel-2",
+      "SRTM"
+    ],
+    "raster_mode": "mutually exclusive, selected raster can be switched off",
+    "vector_controls": [
+      "points",
+      "lines",
+      "polygons"
+    ],
+    "clear_vectors": "hides points, lines, polygons and district boundary without deleting data",
+    "state_synced_with_sidebar": true
+  },
+  "sentinel": {
+    "service": "https://sentinel.arcgis.com/arcgis/rest/services/Sentinel2/ImageServer",
+    "bands": 13,
+    "pixel_sizes_m": [
+      10,
+      20,
+      60
+    ],
+    "rendering": "Natural Color with DRA (B4/B3/B2)",
+    "providers": "Esri, European Commission, European Space Agency, Amazon Web Services",
+    "access": "streamed ImageServer, online required"
   }
 }
