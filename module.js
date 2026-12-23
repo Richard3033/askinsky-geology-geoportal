@@ -2,7 +2,8 @@
   'use strict';
 
   const $ = (id) => document.getElementById(id);
-  const qgisColors = { N: '#FAEE93', P1ar: '#FA993B', P1k: '#F8C087', P2u: '#F7D2A6', Q: '#DECFA0', NULL: '#ECEC44' };
+  // Exact final fill shades sampled from images/geology_preview.png; keep them opaque over any basemap.
+  const pngColors = { N: '#F6F3D3', P1ar: '#F6D4B4', P1k: '#F5E2CF', P2u: '#F5E9DA', Q: '#ECE8D7', NULL: '#F4F6F7' };
   const morphColors = {
     'Долина / тальвег': '#5B9EC6',
     'Водораздел / гребень': '#9B8BBF',
@@ -38,7 +39,7 @@
     sections.forEach((section) => observer.observe(section));
   }
 
-  // Switch between the actual QGIS geological palette and an explicitly educational geomorphology scheme.
+  // Switch between the reference PNG geological palette (also applied in QGIS) and an explicitly educational geomorphology scheme.
   document.querySelectorAll('.legend-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
       const selected = tab.dataset.legend;
@@ -123,17 +124,17 @@
     source: geologySource, visible: true,
     style: (feature) => {
       const code = String(feature.get('tip') || feature.get('class') || 'NULL');
-      const fill = qgisColors[code] || qgisColors.NULL;
-      return new ol.style.Style({ fill: new ol.style.Fill({ color: hexRgba(fill, 0.355) }), stroke: new ol.style.Stroke({ color: '#232323', width: 1.15 }) });
+      const fill = pngColors[code] || pngColors.NULL;
+      return new ol.style.Style({ fill: new ol.style.Fill({ color: fill }), stroke: new ol.style.Stroke({ color: 'rgba(35,35,35,0.355)', width: 0.98 }) });
     }
   });
   const lineLayer = new ol.layer.Vector({
-    source: lineSource, visible: true,
-    style: new ol.style.Style({ stroke: new ol.style.Stroke({ color: '#088c9a', width: 2.2, lineDash: [8, 5] }) })
+    source: lineSource, visible: false,
+    style: new ol.style.Style({ stroke: new ol.style.Stroke({ color: '#13A6B4', width: 3, lineDash: [8, 4] }) })
   });
   const pointLayer = new ol.layer.Vector({
     source: pointSource, visible: false,
-    style: new ol.style.Style({ image: new ol.style.RegularShape({ points: 5, radius: 8, radius2: 3.8, fill: new ol.style.Fill({ color: '#27a6a7' }), stroke: new ol.style.Stroke({ color: '#173a40', width: 1.4 }) }) })
+    style: new ol.style.Style({ image: new ol.style.Circle({ radius: 6.5, fill: new ol.style.Fill({ color: '#F3B33D' }), stroke: new ol.style.Stroke({ color: '#172D3A', width: 1.6 }) }) })
   });
   const morphLayer = new ol.layer.Vector({
     source: morphSource, visible: true,
@@ -183,8 +184,8 @@
   Promise.all([
     loadGeoJSON('data/askinsky_district.geojson', districtSource),
     loadGeoJSON('data/geology_polygons.geojson', geologySource),
-    loadGeoJSON('data/geology_lines.geojson', lineSource),
-    loadGeoJSON('data/geology_points.geojson', pointSource)
+    loadGeoJSON('data/sample_lines.geojson', lineSource),
+    loadGeoJSON('data/sample_points.geojson', pointSource)
   ]).then(() => {
     const extent = districtSource.getExtent();
     if (ol.extent.isEmpty(extent)) throw new Error('Пустая геометрия границы района');

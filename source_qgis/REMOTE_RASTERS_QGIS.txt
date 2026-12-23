@@ -1,22 +1,30 @@
-ВНЕШНИЕ РАСТРОВЫЕ СЛОИ — ПОДКЛЮЧЕНЫ В askinsky_geology_portable.qgz
+ВНЕШНИЕ РАСТРОВЫЕ СЛОИ — askinsky_geology_portable.qgz
 
-Откройте askinsky_geology_portable.qgz. Удалённые слои присутствуют в панели слоёв; для их отображения необходимо подключение к интернету.
+Все внешние растровые сервисы требуют интернет-соединения.
 
-1. БПЛА — Freetown Urban with Sensitive Areas Blurred; DJI Mini 4 Pro, 22.10.2025, около 4 см/пиксель, CC-BY-4.0.
-OpenAerialMap item: 69075f1de47603686de24fe8
-XYZ: https://tiles.imagery.hotosm.org/raster/collections/openaerialmap/items/69075f1de47603686de24fe8/tiles/WebMercatorQuad/{z}/{x}/{y}?assets=visual&expression=b1;b2;b3&rescale=0,255&nodata=0
-Метаданные: https://hotosm.github.io/mapswipe-locate-tutorials/examples/freetown-solar-panels/
-Территория съёмки — Фритаун, Сьерра-Леоне, не Аскинский район.
+1. БПЛА — HOT / OpenAerialMap (источник UAV только этот)
+Единственная выбранная запись: https://orionterrametrics.com/data/russian-federation/imagery-land-cover/aksakshur-north-field-01-97e0
+Официальный STAC API: https://api.imagery.hotosm.org/stac
+Веб-геопортал проверяет только выбранную запись Aksakshur, north field 01 (07.06.2025; DJI Mini 3 Pro; 5 см/пикс.; CC BY 4.0) по точному совпадению названия и oam:platform_type = uav. Другие записи UAV не выбираются. После получения item ID и geometry он подключает индивидуальные тайлы:
+https://tiles.imagery.hotosm.org/raster/collections/openaerialmap/items/{item_id}/tiles/WebMercatorQuad/{z}/{x}/{y}?assets=visual&nodata=0
+В проекте используется только выбранная UAV-запись Aksakshur, north field 01. В переносимом QGIS-проекте глобальный HOT TMS оставлен отдельным выключенным вспомогательным слоем с maxZoom=22: на z0–13 видна сетка покрытия, на z14+ отображаются реальные изображения каталога. Это НЕ отдельный UAV-снимок и не подтверждает тип платформы. Для выбранного Aksakshur, north field 01 в QGIS используйте только его точный HOT STAC item ID, если он доступен. Не подставляйте ID других UAV-сцен. Не используйте приблизительные координаты и не называйте глобальную мозаику конкретным дроном.
+Руководство HOT: https://docs.imagery.hotosm.org/usage/using-imagery/
 
-2. Landsat GLS — ImageServer: https://landsat2.arcgis.com/arcgis/rest/services/LandsatGLS/MS/ImageServer
-Архив включает эпохи 1975, 1990, 2000, 2005 и 2010; Landsat 4/5/7, 30 м, MSS 60 м. В веб-карте запрошен временной интервал 2010 года. QGIS-подключение открывает ImageServer целиком, поскольку текущий ArcGIS ImageServer provider в QGIS не передаёт временной параметр из источника слоя.
+2. Sentinel-2 — глобальный спутниковый ImageServer (естественные цвета), используется под подтверждённой UAV-сценой:
+https://sentinel.arcgis.com/arcgis/rest/services/Sentinel2/ImageServer
 
-3. Landsat 8 — ImageServer: https://landsat.arcgis.com/arcgis/rest/services/Landsat8_Views/ImageServer
-Глобальный мультиспектральный слой Landsat 8 OLI, 30 м, обновляется ежедневно.
+3. Landsat GLS — исторический мультиэпохальный ImageServer:
+https://landsat2.arcgis.com/arcgis/rest/services/LandsatGLS/MS/ImageServer
 
-4. SRTM — WMS, слой srtm, 3 arc seconds (~90 м):
-Service: https://geoserver.webservice-energy.org/geoserver/mapserv/ows
-WMS layer: srtm; CRS: EPSG:4326.
-Описание источника: https://www.soda-pro.com/web-services/altitude/srtm-in-a-tile
+4. Landsat 8 ImageServer:
+https://landsat.arcgis.com/arcgis/rest/services/Landsat8_Views/ImageServer
 
-Google Satellite Hybrid сохранён из исходного проекта QGIS.
+5. SRTM WMS, слой srtm, около 3 arc seconds (~90 м):
+https://geoserver.webservice-energy.org/geoserver/mapserv/ows
+CRS: EPSG:4326.
+
+6. Copernicus Browser — спутниковый инструмент (не источник БПЛА).
+Аскинский район, Sentinel-2 L2A, True Color:
+https://browser.dataspace.copernicus.eu/?zoom=11&lat=56.119592&lng=56.766444&demSource3D=%22MAPZEN%22&cloudCoverage=30&dateMode=SINGLE&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&panel=layers
+Для выбранной съёмки Aksakshur веб-карта генерирует ссылку Copernicus по внутренней точке её STAC footprint. Если UAV-сцена не найдена, ссылка ведёт к Аскинскому району.
+Документация: https://documentation.dataspace.copernicus.eu/Applications/Browser.html

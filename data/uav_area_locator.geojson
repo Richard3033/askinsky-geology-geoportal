@@ -1,0 +1,6 @@
+{
+  "type": "FeatureCollection",
+  "name": "dynamic_hot_stac_only",
+  "features": [],
+  "metadata_note": "Empty by design. Only a verified HOT STAC item may add its real geometry."
+}

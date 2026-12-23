@@ -137,14 +137,14 @@
           <div class="legend-switch" role="tablist" aria-label="Выбор легенды"><button class="legend-tab active" data-legend="geo" role="tab" aria-selected="true">Геологическая легенда проекта</button><button class="legend-tab" data-legend="morph" role="tab" aria-selected="false">Учебная геоморфологическая схема</button></div>
           <div id="geoLegendPanel" class="legend-panel active" role="tabpanel">
             <div class="legend-items">
-              <div><i style="--swatch:#FAEE93"></i><b>N</b><code>#FAEE93</code></div>
-              <div><i style="--swatch:#FA993B"></i><b>P1ar</b><code>#FA993B</code></div>
-              <div><i style="--swatch:#F8C087"></i><b>P1k</b><code>#F8C087</code></div>
-              <div><i style="--swatch:#F7D2A6"></i><b>P2u</b><code>#F7D2A6</code></div>
-              <div><i style="--swatch:#DECFA0"></i><b>Q</b><code>#DECFA0</code></div>
-              <div><i style="--swatch:#ECEC44"></i><b>NULL</b><code>#ECEC44</code></div>
+              <div><i style="--swatch:#F6F3D3"></i><b>N</b><code>#F6F3D3</code></div>
+              <div><i style="--swatch:#F6D4B4"></i><b>P1ar</b><code>#F6D4B4</code></div>
+              <div><i style="--swatch:#F5E2CF"></i><b>P1k</b><code>#F5E2CF</code></div>
+              <div><i style="--swatch:#F5E9DA"></i><b>P2u</b><code>#F5E9DA</code></div>
+              <div><i style="--swatch:#ECE8D7"></i><b>Q</b><code>#ECE8D7</code></div>
+              <div><i style="--swatch:#F4F6F7"></i><b>NULL</b><code>#F4F6F7</code></div>
             </div>
-            <p class="legend-footnote">Эти обозначения и цвета перенесены из исходной категоризированной символики QGIS. Расшифровка возрастных индексов не расширяется без исходной легенды геологической карты.</p>
+            <p class="legend-footnote">Оттенки заливки сняты пипеткой с эталонного PNG <code>images/geology_preview.png</code> и отображаются без прозрачности. Категория NULL в исходных 16 полигонах не встречается; для неё указан цвет фона PNG. Расшифровка возрастных индексов не расширяется без исходной легенды геологической карты.</p>
           </div>
           <div id="morphLegendPanel" class="legend-panel" role="tabpanel" hidden>
             <div class="legend-items morph-legend-items">
@@ -176,8 +176,8 @@
               <div class="control-block"><h3>Подложка</h3><div class="base-select"><button class="base-choice active" data-base="topo">Топографическая</button><button class="base-choice" data-base="osm">OSM</button><button class="base-choice" data-base="sat">Спутник</button></div></div>
               <div class="control-block"><h3>Слои карты</h3>
                 <label class="module-check"><input type="checkbox" id="showGeology" checked><span class="check-swatch geology-swatch"></span> Геологические полигоны</label>
-                <label class="module-check"><input type="checkbox" id="showBoundaries" checked><span class="check-swatch boundary-swatch"></span> Геологические границы</label>
-                <label class="module-check"><input type="checkbox" id="showControlPoints"><span class="check-swatch point-swatch"></span> Опорные точки</label>
+                <label class="module-check"><input type="checkbox" id="showBoundaries"><span class="check-swatch boundary-swatch"></span> Независимые учебные линии</label>
+                <label class="module-check"><input type="checkbox" id="showControlPoints"><span class="check-swatch point-swatch"></span> Независимые учебные точки</label>
                 <label class="module-check"><input type="checkbox" id="showDistrict" checked><span class="check-swatch district-swatch"></span> Граница района</label>
                 <label class="module-check"><input type="checkbox" id="showGeologyRaster"><span class="check-swatch raster-swatch"></span> Скан геологической карты</label>
               </div>

@@ -1,0 +1,33 @@
+{
+  "askinsky_area": {
+    "name": "Аскинский район, Республика Башкортостан",
+    "bbox_wgs84": [
+      56.1334402,
+      55.8790824,
+      57.584855,
+      56.4053723
+    ],
+    "center_lonlat": [
+      56.76644401754575,
+      56.119591973707976
+    ]
+  },
+  "uav_area": {
+    "name": "Aksakshur, north field 01 (единственная выбранная UAV-съёмка проекта)",
+    "selection_source": "OpenAerialMap catalogue record; HOT STAC exact-name lookup only",
+    "selection_filter": "oam:platform_type = uav AND exact dataset name contains 'Aksakshur' + 'north field 01'",
+    "selection_method": "fixed single dataset; no nearest-scene substitution; STAC lookup is restricted to this site and exact metadata match",
+    "navigation_point_lonlat": [
+      53.18912,
+      56.44161
+    ],
+    "point_is_exact_footprint": false,
+    "acquisition_date": "2025-06-07",
+    "platform": "uav",
+    "sensor": "DJI Mini 3 Pro",
+    "gsd_cm_per_pixel": 5.0,
+    "license": "CC BY 4.0",
+    "catalog_record": "https://orionterrametrics.com/data/russian-federation/imagery-land-cover/aksakshur-north-field-01-97e0",
+    "fallback": "HOT global XYZ mosaic around this selected catalogue location; not an exact item-specific UAV footprint; no alternative UAV scene is used"
+  }
+}

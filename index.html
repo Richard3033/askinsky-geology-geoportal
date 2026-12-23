@@ -21,32 +21,45 @@
       <section class="control-section">
         <h3>Подложки</h3>
         <div class="button-grid three">
-          <button class="choice active" data-base="osm">OSM</button>
-          <button class="choice" data-base="google">Google Hybrid</button>
+          <button class="choice" data-base="osm">OSM</button>
+          <button class="choice active" data-base="google">Google Hybrid</button>
           <button class="choice" data-base="satellite">Esri</button>
         </div>
-        <label class="check-row"><input id="toggleRaster" type="checkbox" checked><span>Геологический растр img042_modified</span></label>
+        <label class="check-row"><input id="toggleRaster" type="checkbox"><span>Геологический растр img042_modified</span></label>
+        <a class="text-btn" href="data/img042_modified.tif" download="img042_modified.tif">Скачать исходный GeoTIFF ↓</a>
       </section>
       <section class="control-section">
-        <h3>Исходные векторные слои</h3>
-        <label class="check-row"><input id="togglePolygons" type="checkbox" checked><span>Геологические полигоны <i class="swatch poly"></i></span></label>
-        <label class="check-row"><input id="toggleLines" type="checkbox" checked><span>Границы геологических контуров <i class="swatch line"></i></span></label>
-        <label class="check-row"><input id="togglePoints" type="checkbox" checked><span>Опорные точки контуров <i class="swatch point">★</i></span></label>
+        <h3>Исходные геологические слои</h3>
+        <label class="check-row"><input id="toggleGeologyPolygons" type="checkbox" checked><span>Геологические полигоны <i class="swatch poly"></i></span></label>
         <label class="check-row"><input id="toggleDistrict" type="checkbox" checked><span>Граница Аскинского района <i class="swatch district"></i></span></label>
-        <button id="showAllVectors" class="text-btn">Показать все векторы</button>
-        <p class="tiny-note">Точки и линии сформированы как производные слои из исходных геологических полигонов: отдельных полевых точек и линейного слоя в переданном QGIS-проекте не было.</p>
+        <button id="showAllVectors" class="text-btn">Показать все векторные слои</button>
+      </section>
+      <section class="control-section">
+        <h3>Независимые векторные слои</h3>
+        <label class="check-row"><input id="toggleSamplePoints" type="checkbox"><span>Точки <i class="swatch point">●</i></span></label>
+        <label class="check-row"><input id="toggleSampleLines" type="checkbox"><span>Линии <i class="swatch line"></i></span></label>
+        <label class="check-row"><input id="toggleSamplePolygons" type="checkbox"><span>Полигоны <i class="swatch poly"></i></span></label>
+        <p class="tiny-note">Это три самостоятельных учебных слоя, не связанные с геологическими контурами. В исходных данных объекты размещены в Аскинском районе и отдельной временной учебной области №2. После выбора подтверждённой STAC-сцены БПЛА в веб-карте вторая группа перемещается к фактическому footprint выбранного снимка. В статическом QGIS-проекте её исходное учебное размещение не является координатами реальной съёмки. Все объекты условные, не полевые наблюдения.</p>
       </section>
       <section class="control-section">
         <h3>Материалы дистанционного зондирования</h3>
-        <label class="check-row"><input id="toggleUav" type="checkbox"><span>БПЛА — Фритаун, Сьерра-Леоне (DJI Mini 4 Pro, 22.10.2025)</span></label>
-        <button id="zoomUav" class="text-btn">Перейти к покрытию БПЛА ↗</button>
-        <p class="tiny-note">Беспилотная съёмка Freetown Urban with Sensitive Areas Blurred: DJI Mini 4 Pro, 22.10.2025, около 4 см/пиксель, CC-BY-4.0. Это отдельная территория, не Аскинский район. Источник HOT/OpenAerialMap.</p>
+        <label class="check-row"><input id="toggleUav" type="checkbox"><span id="uavLayerLabel">БПЛА — Aksakshur, north field 01</span></label>
+        <button id="zoomUav" class="text-btn">Открыть Aksakshur, north field 01 ↗</button>
+        <a class="text-btn" href="https://orionterrametrics.com/data/russian-federation/imagery-land-cover/aksakshur-north-field-01-97e0" target="_blank" rel="noopener">Карточка выбранной съёмки ↗</a>
+        <p class="tiny-note">В проекте оставлена только одна UAV-съёмка: Aksakshur, north field 01 (07.06.2025; DJI Mini 3 Pro; 5 см/пикс.; CC BY 4.0). STAC-поиск ограничен этой записью и её областью; другие UAV-сцены не выбираются. Если точный item доступен, подключаются его индивидуальные тайлы и фактический footprint. Если STAC item не возвращается, карта показывает мозаику HOT в той же области и явно обозначает, что это не точный индивидуальный снимок.</p>
         <label class="check-row"><input id="toggleLandsat2010" type="checkbox"><span>Landsat GLS — архивные эпохи, включая 2010 (30 м)</span></label>
         <label class="check-row"><input id="toggleLandsatCurrent" type="checkbox"><span>Landsat 8 — актуальная мозаика (30 м)</span></label>
-        <label class="check-row"><input id="toggleSentinel" type="checkbox"><span>Sentinel-2 — мозаика (10 м)</span></label>
+        <label class="check-row"><input id="toggleSentinel" type="checkbox"><span>Sentinel-2 — спутниковый фон для выбранной UAV-области (10 м)</span></label>
         <label class="check-row"><input id="toggleSrtm" type="checkbox"><span>SRTM — цифровая модель рельефа (~90 м)</span></label>
-        <button id="openCopernicus" class="text-btn">Открыть Copernicus Browser для Аскино ↗</button>
-        <p class="tiny-note">Landsat, Sentinel-2 и SRTM подключены как внешние растровые сервисы. Они требуют интернет-подключения; исходные сервисы и даты описаны на странице «О карте».</p>
+        <button id="openCopernicus" class="text-btn">Copernicus Browser — Аскино ↗</button>
+        <button id="openCopernicusUav" class="text-btn">Copernicus Browser — спутник для области БПЛА / района ↗</button>
+        <p class="tiny-note">Copernicus Browser открывает Sentinel-2 L2A в естественных цветах для Аскинского района или внутренней точки подтверждённого HOT footprint. Пока сцена БПЛА не выбрана, ссылка для второй кнопки открывает Аскинский район. Это спутниковые данные, а не БПЛА. Landsat, Sentinel-2 и SRTM требуют интернет-подключения; описания источников приведены на странице «О карте».</p>
+      </section>
+      <section class="control-section">
+        <h3>GeoTIFF Viewer — геопривязанный растр</h3>
+        <p class="tiny-note">Геологический растр можно включить на карте как самостоятельный слой. Для настольного ГИС доступен исходный GeoTIFF с исходной геопривязкой; веб-карта отображает его подготовленную веб-копию по рассчитанному охвату.</p>
+        <button type="button" class="text-btn" data-raster-key="geology">Показать геологический растр ↗</button>
+        <a class="text-btn" href="data/img042_modified.tif" download="img042_modified.tif">Скачать GeoTIFF для QGIS ↓</a>
       </section>
       <section class="control-section">
         <h3>Фильтр геологических контуров</h3>
@@ -59,16 +72,15 @@
         <label class="range-row"><span>Контраст <b id="contrastVal">100%</b></span><input id="contrast" type="range" min="50" max="160" value="100"></label>
       </section>
       <section class="control-section">
-        <h3>Оформление полигонов</h3>
-        <label class="range-row"><span>Режим окраски</span><select id="colorMode" class="field"><option value="category">По исходному геологическому индексу</option><option value="manual">Единый цвет</option></select></label>
-        <div class="color-row"><label>Заливка <input id="fillColor" type="color" value="#F7D2A6"></label><label>Граница <input id="strokeColor" type="color" value="#232323"></label></div>
-        <label class="range-row"><span>Непрозрачность заливки <b id="fillOpacityVal">35.5%</b></span><input id="fillOpacity" type="range" min="5" max="95" value="35.5" step="0.5"></label>
-        <label class="range-row"><span>Толщина границы <b id="strokeWidthVal">1</b></span><input id="strokeWidth" type="range" min="0.5" max="4" value="1" step="0.5"></label>
+        <h3>Исходная символика геологических полигонов</h3>
+        <p class="tiny-note">Цвета геологических заливок сняты пипеткой с эталонного PNG и применяются без прозрачности. Ручное изменение цвета и прозрачности геологических полигонов отключено, чтобы оттенки оставались идентичными изображению.</p>
       </section>
       <section class="control-section">
         <h3>Прозрачность слоя</h3>
         <select id="opacityLayer" class="field">
-          <option value="polygons">Геологические полигоны</option><option value="lines">Геологические границы</option><option value="points">Опорные точки</option><option value="raster">Геологический растр</option><option value="district">Граница района</option><option value="uav">Слой БПЛА</option><option value="landsat2010">Landsat GLS 2010</option><option value="landsatCurrent">Landsat 8</option><option value="sentinel">Sentinel-2</option><option value="srtm">SRTM</option><option value="drawings">Пользовательские объекты</option>
+          <option value="uav">Слой БПЛА</option>
+          <option value="sampleLines">Независимые линии</option><option value="samplePoints">Независимые точки</option><option value="samplePolygons">Независимые полигоны</option>
+          <option value="raster">Геологический растр</option><option value="district">Граница района</option><option value="landsat2010">Landsat GLS 2010</option><option value="landsatCurrent">Landsat 8</option><option value="sentinel">Sentinel-2</option><option value="srtm">SRTM</option><option value="drawings">Пользовательские объекты</option>
         </select>
         <label class="range-row"><span>Прозрачность <b id="layerOpacityVal">100%</b></span><input id="layerOpacity" type="range" min="0" max="100" value="100"></label>
       </section>
@@ -91,29 +103,30 @@
       <section class="control-section">
         <h3>Таблица и экспорт</h3>
         <select id="tableLayer" class="field">
-          <option value="polygons">Геологические полигоны</option>
-          <option value="lines">Геологические границы</option>
-          <option value="points">Опорные точки</option>
+          <option value="geologyPolygons">Геологические полигоны</option>
+          <option value="samplePoints">Независимые точки</option>
+          <option value="sampleLines">Независимые линии</option>
+          <option value="samplePolygons">Независимые полигоны</option>
           <option value="district">Граница района</option>
           <option value="drawings">Пользовательские объекты</option>
         </select>
         <button id="showAttributeTable" class="text-btn">Открыть таблицу атрибутов</button>
         <label class="range-row"><span>Слой для экспорта</span><select id="exportLayer" class="field">
-          <option value="polygons">Геологические полигоны</option><option value="lines">Геологические границы</option><option value="points">Опорные точки</option><option value="district">Граница района</option><option value="drawings">Пользовательские объекты</option>
+          <option value="geologyPolygons">Геологические полигоны</option><option value="samplePoints">Независимые точки</option><option value="sampleLines">Независимые линии</option><option value="samplePolygons">Независимые полигоны</option><option value="district">Граница района</option><option value="drawings">Пользовательские объекты</option>
         </select></label>
         <button id="downloadGeoJSON" class="text-btn">Скачать выбранный слой в GeoJSON ↓</button>
       </section>
       <section class="control-section legend-section">
         <h3>Легенда геологических индексов</h3>
         <div id="legend" class="legend-list">
-          <div><i style="background:#FAEE93"></i><span>N</span><code>#FAEE93</code></div>
-          <div><i style="background:#FA993B"></i><span>P1ar</span><code>#FA993B</code></div>
-          <div><i style="background:#F8C087"></i><span>P1k</span><code>#F8C087</code></div>
-          <div><i style="background:#F7D2A6"></i><span>P2u</span><code>#F7D2A6</code></div>
-          <div><i style="background:#DECFA0"></i><span>Q</span><code>#DECFA0</code></div>
-          <div><i style="background:#ECEC44"></i><span>NULL</span><code>#ECEC44</code></div>
+          <div><i style="background:#F6F3D3"></i><span>N</span><code>#F6F3D3</code></div>
+          <div><i style="background:#F6D4B4"></i><span>P1ar</span><code>#F6D4B4</code></div>
+          <div><i style="background:#F5E2CF"></i><span>P1k</span><code>#F5E2CF</code></div>
+          <div><i style="background:#F5E9DA"></i><span>P2u</span><code>#F5E9DA</code></div>
+          <div><i style="background:#ECE8D7"></i><span>Q</span><code>#ECE8D7</code></div>
+          <div><i style="background:#F4F6F7"></i><span>NULL</span><code>#F4F6F7</code></div>
         </div>
-        <p class="tiny-note">Палитра, прозрачность 35,5% и контур #232323 восстановлены по исходной категоризированной символике QGIS (поле <code>tip</code>).</p>
+        <p class="tiny-note">Оттенки заливки сняты пипеткой с эталонного PNG <code>images/geology_preview.png</code> и применяются без прозрачности. Контур сохранён по символике исходного QGIS (поле <code>tip</code>). Категория NULL в исходных 16 полигонах не встречается; для неё показан цвет фона PNG.</p>
       </section>
       <div class="panel-bottom"><span>Выполнил: Гайнатуллин Руслан Айнурович</span><span class="build">Шаблон 30 · OpenLayers</span></div>
     </aside>
@@ -122,8 +135,8 @@
       <section id="quickLayerPanel" class="quick-layer-panel" aria-label="Быстрое управление растровыми и векторными слоями">
         <div class="quick-layer-title">Растровые слои</div>
         <div class="quick-layer-list" role="group" aria-label="Растровые слои">
-          <button type="button" class="quick-layer-button is-active" data-raster-key="geology" aria-pressed="true" title="Геологический растр из проекта QGIS">img042_modified.tif</button>
-          <button type="button" class="quick-layer-button" data-raster-key="uav" aria-pressed="false" title="Беспилотная съёмка DJI Mini 4 Pro, Фритаун, HOT/OpenAerialMap">БПЛА · DJI Mini 4 Pro</button>
+          <button type="button" class="quick-layer-button" data-raster-key="geology" aria-pressed="false" title="Геологический растр из проекта QGIS">img042_modified.tif</button>
+          <button type="button" class="quick-layer-button" data-raster-key="uav" aria-pressed="false" title="Единственная выбранная UAV-съёмка: Aksakshur, north field 01; другие сцены не выбираются">БПЛА · Aksakshur, north field 01</button>
           <button type="button" class="quick-layer-button" data-raster-key="landsat2010" aria-pressed="false" title="Архивная мозаика Landsat GLS, эпоха 2010">Landsat GLS 2010</button>
           <button type="button" class="quick-layer-button" data-raster-key="landsatCurrent" aria-pressed="false" title="Мозаика Landsat 8">Landsat 8</button>
           <button type="button" class="quick-layer-button" data-raster-key="sentinel" aria-pressed="false" title="Sentinel-2, сервис изображений Esri / Copernicus / ESA">Sentinel-2</button>
@@ -131,17 +144,18 @@
         </div>
         <div class="quick-vector-title">Векторные слои</div>
         <div class="quick-layer-list" role="group" aria-label="Векторные слои">
-          <button type="button" class="quick-layer-button quick-vector-button is-active" data-vector-key="points" aria-pressed="true">Точки</button>
-          <button type="button" class="quick-layer-button quick-vector-button is-active" data-vector-key="lines" aria-pressed="true">Линии</button>
-          <button type="button" class="quick-layer-button quick-vector-button is-active" data-vector-key="polygons" aria-pressed="true">Полигоны</button>
+          <button type="button" class="quick-layer-button quick-vector-button" data-vector-key="points" aria-pressed="false">Точки</button>
+          <button type="button" class="quick-layer-button quick-vector-button" data-vector-key="lines" aria-pressed="false">Линии</button>
+          <button type="button" class="quick-layer-button quick-vector-button" data-vector-key="polygons" aria-pressed="false">Полигоны</button>
           <button type="button" id="clearQuickVectors" class="quick-layer-button quick-clear-button" title="Скрыть точки, линии и полигоны. Исходные данные не удаляются.">Очистить векторы</button>
         </div>
       </section>
       <div id="loading" class="loading"><span class="spinner"></span><span>Загрузка исходных геоданных…</span></div>
       <div id="attributeModal" class="attribute-modal"><div class="attribute-modal-card"><div class="attribute-modal-head"><div><h3 id="attributeModalTitle">Таблица атрибутов</h3><p id="attributeTableCount"></p></div><button id="attributeModalClose" class="popup-close" aria-label="Закрыть">×</button></div><div class="attribute-table-scroll"><table class="attribute-table"><thead id="attributeTableHead"></thead><tbody id="attributeTableBody"></tbody></table></div></div></div>
       <div id="popup" class="feature-popup"><button id="popupClose" class="popup-close">×</button><div id="popupContent"></div></div>
-      <div class="map-actions"><button id="zoomDistrict" class="map-action">⌖ Аскинский район</button><button id="zoomAll" class="map-action">＋ Геологические контуры</button></div>
-      <div class="map-legend-chip"><span class="legend-star">★</span> Опорные точки контуров · слои БПЛА / Landsat / SRTM — в панели</div>
+      <div class="map-actions"><button id="zoomDistrict" class="map-action">⌖ Аскинский район</button><button id="zoomUavMap" class="map-action">⌖ Территория БПЛА</button><button id="zoomAll" class="map-action">＋ Геологические контуры</button></div>
+      <div id="uavContextBadge" class="uav-context-badge" hidden><strong id="uavContextTitle">Aksakshur, north field 01</strong><br><span id="uavContextDetails">Проверяется только выбранная запись Aksakshur, north field 01.</span><br><a id="uavItemLink" href="#" target="_blank" rel="noopener" hidden>Открыть выбранную запись STAC</a><br><a href="https://orionterrametrics.com/data/russian-federation/imagery-land-cover/aksakshur-north-field-01-97e0" target="_blank" rel="noopener">Карточка Aksakshur, north field 01</a></div>
+      <div class="map-legend-chip"><span class="legend-star">●</span> Независимые учебные векторные слои: точки, линии, полигоны</div>
       <div class="map-status"><span id="mousePosition">Координаты: наведите на карту</span><span id="statusText">Геоданные загружаются</span></div>
     </section>
   </main>

@@ -1,1 +1,1 @@
-Для повторной генерации карты выполните из этой папки: `python map.py`. Требуется `pip install folium`.
+Промежуточный шаблон Folium. HOT global TMS показывает только общую сетку наличия изображений на обзорных масштабах и не является подтверждением UAV-съёмки. В этом проекте оставлена только запись Aksakshur, north field 01: https://orionterrametrics.com/data/russian-federation/imagery-land-cover/aksakshur-north-field-01-97e0. Итоговый геопортал ограничивает STAC-поиск только этой записью; остальные UAV-сцены исключены.

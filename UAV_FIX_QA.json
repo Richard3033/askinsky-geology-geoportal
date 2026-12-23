@@ -1,0 +1,44 @@
+{
+  "version": "17.0",
+  "root_cause_fixed": "HOT global TMS was capped at maxZoom=13; official documentation says real imagery is served at z14+. The app now allows z0-22.",
+  "uav_candidate": {
+    "title": "Aksakshur, north field 01",
+    "source": "OpenAerialMap catalogue metadata indexed by OrionGIS",
+    "date": "2025-06-07",
+    "platform": "uav",
+    "sensor": "DJI Mini 3 Pro",
+    "gsd_cm": 5.0,
+    "license": "CC BY 4.0",
+    "navigation_point_lonlat": [
+      53.18912,
+      56.44161
+    ],
+    "point_is_exact_footprint": false,
+    "metadata_url": "https://orionterrametrics.com/data/russian-federation/imagery-land-cover/aksakshur-north-field-01-97e0",
+    "approx_distance_from_askino_center_km": 220,
+    "selection": "only retained UAV dataset; all other UAV scenes excluded"
+  },
+  "hot_global_tms": {
+    "url": "https://global.imagery.hotosm.org/{z}/{x}/{y}.png",
+    "minZoom": 0,
+    "maxZoom": 22,
+    "behavior": "z0-13 density grid; z14+ imagery mosaic"
+  },
+  "hot_stac_search": {
+    "endpoint": "https://api.imagery.hotosm.org/stac/search",
+    "area": "fixed local bbox around Aksakshur, 53.18912E 56.44161N",
+    "filter": "oam:platform_type = uav AND exact metadata match Aksakshur + north field 01",
+    "other_uav_scenes": "excluded",
+    "status": "logic patched; live API request cannot be executed from offline build runtime"
+  },
+  "fallback": "HOT global imagery mosaic centered on Aksakshur only; no other UAV location substituted; not an exact footprint",
+  "stages_updated": [
+    "02_leaflet",
+    "03_folium",
+    "04_openlayers",
+    "06_dark_theme"
+  ],
+  "js_syntax": "pending",
+  "python_syntax": "pending",
+  "geology_png_palette": "unchanged"
+}

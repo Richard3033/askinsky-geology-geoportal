@@ -1,77 +1,154 @@
 {
-  "html_duplicate_ids": [],
-  "js_missing_dom_ids": [],
-  "geology_polygons.geojson_count": 16,
-  "geology_lines.geojson_count": 28,
-  "geology_points.geojson_count": 16,
-  "askinsky_district.geojson_count": 1,
-  "gpkg_tables": [
-    "askinsky_district",
-    "geology_lines",
-    "geology_points",
-    "geology_polygons"
-  ],
-  "web_raster_extent": [
-    5831354.170386312,
-    6997834.403739339,
-    6754454.170386312,
-    7719934.403739339
-  ],
-  "qgis_layer_count": 10,
-  "qgis_layers": [
-    "Google Satellite Hybrid",
-    "полигоны 1",
-    "аскинский район — _openstreetmap",
-    "img042_modified",
-    "Геологические границы (производный слой)",
-    "Опорные точки геологических контуров",
-    "БПЛА — Freetown, DJI Mini 4 Pro, 22.10.2025 (HOT / OAM)",
-    "Landsat GLS — архивный мультиэпохальный сервис (1975–2010)",
-    "Landsat 8 — актуальная мультиспектральная мозаика",
-    "SRTM — цифровая модель рельефа, около 90 м"
-  ],
-  "local_qgis_paths": [
-    [
-      "полигоны 1",
-      "source_qgis/geology_polygons_original.shp"
+  "version": "17.0",
+  "qgis_layer_opacity": 1.0,
+  "qgis_outline": "#232323",
+  "qgis_outline_width_mm": 0.26,
+  "geology_polygons_features": 16,
+  "askinsky_boundary_features": 1,
+  "independent_sample_vectors": {
+    "points": 8,
+    "lines": 6,
+    "polygons": 6,
+    "distribution": {
+      "askino": {
+        "points": 4,
+        "lines": 3,
+        "polygons": 3
+      },
+      "uav_area": {
+        "points": 4,
+        "lines": 3,
+        "polygons": 3
+      }
+    },
+    "data_status": "Условные учебные примеры; не полевые наблюдения и не геологические объекты."
+  },
+  "uav": {
+    "source": "HOT / OpenAerialMap official STAC only",
+    "tile_service": "https://tiles.imagery.hotosm.org/raster/collections/openaerialmap/items/{item_id}/tiles/WebMercatorQuad/{z}/{x}/{y}?assets=visual&nodata=0 (only for a confirmed HOT STAC item)",
+    "tile_service_behavior": "z0-13 coverage grid, z14+ real OAM imagery mosaic; maxZoom 22; fallback navigates to Aksakshur known UAV catalogue record",
+    "locator_is_exact_footprint": false,
+    "is_confirmed_closest_catalog_uav_in_russia": false,
+    "selection_note": "Only retained dataset: Aksakshur, north field 01. No nearest-scene substitution.",
+    "exact_footprint_available": "only from returned STAC item.geometry",
+    "dynamic_stac_search": {
+      "endpoint": "https://api.imagery.hotosm.org/stac/search",
+      "collection": "openaerialmap",
+      "area": "fixed local bbox around 53.18912E, 56.44161N (Aksakshur)",
+      "filter_property": "oam:platform_type",
+      "filter_value": "uav",
+      "metadata_match": "must contain Aksakshur and north field 01",
+      "other_uav_scenes": "excluded",
+      "when_geometry_available": "use matching item-specific TiTiler tiles and item.geometry footprint",
+      "fallback": "HOT global mosaic at same Aksakshur location; explicitly not an exact item-specific UAV image"
+    },
+    "tile_service_dynamic": "https://tiles.imagery.hotosm.org/raster/collections/openaerialmap/items/{item_id}/tiles/WebMercatorQuad/{z}/{x}/{y}?assets=visual&nodata=0",
+    "fallback_tile_service": "https://global.imagery.hotosm.org/{z}/{x}/{y}.png (z14+ imagery mosaic)",
+    "fallback_locator_is_approximate": true,
+    "fallback": "Aksakshur north field 01 only; global HOT mosaic centered at approximate catalog location; no other UAV scene substituted",
+    "selection": "only Aksakshur, north field 01; exact-name STAC lookup in local bbox; other UAV scenes excluded",
+    "confirmed_scene_in_build": "not confirmed; live STAC API unavailable in build runtime",
+    "global_tms_note": "coverage grid only at z0–13; never treated as UAV imagery",
+    "per_item_tiles": "official HOT TiTiler URL built from returned STAC item ID",
+    "dynamic_search_verified_live": false,
+    "live_hot_stac": "GET-first search implementation; API availability must be checked in deployed browser",
+    "complete_hot_catalog_nearest_search": "not applicable; project is locked to the Aksakshur record only"
+  },
+  "sentinel": {
+    "service": "https://sentinel.arcgis.com/arcgis/rest/services/Sentinel2/ImageServer",
+    "global_coverage_includes_uav_location": true,
+    "enabled_beneath_oam_on_uav_selection": true,
+    "copernicus_browser_deep_links": {
+      "askino": "https://browser.dataspace.copernicus.eu/?zoom=11&lat=56.119592&lng=56.766444&demSource3D=%22MAPZEN%22&cloudCoverage=30&dateMode=SINGLE&datasetId=S2_L2A_CDAS&layerId=1_TRUE_COLOR&panel=layers",
+      "uav_fallback": "Copernicus link is generated dynamically from selected HOT STAC footprint; without a scene it defaults to Askino district.",
+      "uav": "generated dynamically from selected HOT item interior point; defaults to Askino if no item is selected"
+    }
+  },
+  "other_rasters": {
+    "landsat_gls": "Esri ImageServer; 2010 time filter in web map",
+    "landsat8": "Esri Landsat8_Views ImageServer",
+    "srtm": "WMS srtm layer, approximately 90 m"
+  },
+  "qgis_project": {
+    "layer_count": 14,
+    "uav_group_order": [
+      "HOT coverage grid (z0-13, unchecked; not a UAV image)",
+      "Sentinel-2 global satellite layer",
+      "temporary sample-vector area (independent educational data; not a UAV footprint)"
     ],
-    [
-      "аскинский район — _openstreetmap",
-      "source_qgis/askinsky_district_original.gpkg"
-    ],
-    [
-      "img042_modified",
-      "data/img042_modified.tif"
-    ],
-    [
-      "Геологические границы (производный слой)",
-      "source_qgis/askinsky_geology_layers.gpkg"
-    ],
-    [
-      "Опорные точки геологических контуров",
-      "source_qgis/askinsky_geology_layers.gpkg"
+    "independent_gpkg_tables": [
+      "sample_points",
+      "sample_lines",
+      "sample_polygons",
+      "uav_area_locator",
+      "uav_scene_center"
     ]
-  ],
-  "exact_colors_qgis_web_legend": {
-    "N": "#FAEE93",
-    "P1ar": "#FA993B",
-    "P1k": "#F8C087",
-    "P2u": "#F7D2A6",
-    "Q": "#DECFA0",
-    "NULL": "#ECEC44"
   },
-  "qgis_color_categories": {
-    "N": "0",
-    "P1ar": "1",
-    "P1k": "2",
-    "P2u": "3",
-    "Q": "4",
-    "NULL": "5"
+  "qa": {
+    "js_syntax": "pass",
+    "folium_python_compile": "pass",
+    "main_html_ids": "pass",
+    "geojson_geometry_validation": "pass",
+    "gpkg_integrity": "pass",
+    "qgis_sources": "pass",
+    "uav_sentinel_linkage": "pass",
+    "remote_browser_render": "not visually verified in offline build environment",
+    "png_palette_match": "pass",
+    "png_palette_match_web": "pass",
+    "png_palette_match_qgis": "pass",
+    "qgis_style_modified_to_match_png": "pass",
+    "oam_official_tms_url": "pass",
+    "uav_fit_min_zoom14": "pass",
+    "exact_uav_footprint": "available only after live HOT STAC item.geometry is returned; none is fabricated",
+    "complete_hot_catalog_nearest_search": "not applicable in v17; fixed Aksakshur scene only",
+    "hot_stac_search_logic": "strict exact-name lookup for Aksakshur, north field 01 within its local bbox; no other UAV item is eligible",
+    "geo_tiff_viewer_download": "pass",
+    "copernicus_deep_links": "configured; UAV button resolves HOT record before opening link; uses interior point of selected footprint",
+    "uav_area_sample_vectors_follow_selected_stac_scene": "implemented in web map; QGIS second vector set is explicitly a temporary independent teaching area and is not claimed to be a verified UAV footprint",
+    "hot_bbox_bounds": "clamped to valid WGS84 longitude/latitude range",
+    "uav_vector_relocation": "independent UAV teaching vectors move to an interior point of selected STAC footprint in the web map",
+    "qgis_static_stac": "no static UAV fallback coordinates or footprint; only temporary second teaching vectors remain in the QGIS project",
+    "hot_catalog_nearest_search": "replaced in v17 by exact-name Aksakshur-only lookup",
+    "fallback_behavior": "same Aksakshur area only; HOT mosaic is labelled as a mosaic, not item-specific UAV raster",
+    "uav_no_result_behavior": "pass: fallback remains in Aksakshur only; no alternative UAV scene is selected",
+    "live_hot_stac": "not tested in build environment; requires internet in deployed browser",
+    "uav_global_tms_not_mislabelled": "pass; coverage grid restricted to z0–13 and labelled non-UAV"
   },
-  "srtm_project_extent": "EPSG:4326 world bounds",
-  "web_required_sources_and_tools": "all present",
-  "copernicus_link": true,
-  "uav_item_id_consistent": "69075f1de47603686de24fe8",
-  "qgis_remote_source_notes": true,
-  "alignment_preview": "present"
+  "web_png_sampled_palette": {
+    "N": "#F6F3D3",
+    "P1ar": "#F6D4B4",
+    "P1k": "#F5E2CF",
+    "P2u": "#F5E9DA",
+    "Q": "#ECE8D7",
+    "NULL": "#F4F6F7"
+  },
+  "web_fill_alpha": 1.0,
+  "web_palette_source": "images/geology_preview.png, pixel samples",
+  "qgis_outline_alpha": 0.35294117647058826,
+  "qgis_palette_png_sampled": {
+    "N": "#F6F3D3",
+    "P1ar": "#F6D4B4",
+    "P1k": "#F5E2CF",
+    "P2u": "#F5E9DA",
+    "Q": "#ECE8D7",
+    "NULL": "#F4F6F7"
+  },
+  "qgis_fill_alpha": 1.0,
+  "palette_source": "images/geology_preview.png; exact pixel samples",
+  "qgis_static_stac": "no static UAV fallback; empty locator tables are retained for dynamic scene workflow",
+  "hot_root_cause_fixed": "global HOT TMS zmax raised from 13 to 22; real OAM imagery starts at z14",
+  "uav_candidate": {
+    "title": "Aksakshur, north field 01",
+    "date": "2025-06-07",
+    "platform": "uav",
+    "sensor": "DJI Mini 3 Pro",
+    "gsd_cm": 5.0,
+    "license": "CC BY 4.0",
+    "navigation_point_lonlat": [
+      53.18912,
+      56.44161
+    ],
+    "point_is_exact_footprint": false,
+    "metadata_url": "https://orionterrametrics.com/data/russian-federation/imagery-land-cover/aksakshur-north-field-01-97e0"
+  }
 }

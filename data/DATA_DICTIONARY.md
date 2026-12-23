@@ -1,28 +1,20 @@
-# Словарь данных и происхождение слоёв
+# Словарь данных
 
-| Файл / сервис | Геометрия / тип | Содержание | Источник и оговорки |
-|---|---|---|---|
-| `data/geology_polygons.geojson` | Polygon / MultiPolygon, 16 объектов | Исходные геологические контуры, поле `tip` сохранено | Исходный слой QGIS |
-| `data/askinsky_district.geojson` | Polygon, 1 объект | Граница Аскинского района | Переданный GeoPackage |
-| `data/geology_lines.geojson` | LineString, 28 объектов | Общие границы между исходными геологическими полигонами | Производный слой, не самостоятельный исходный линейный слой |
-| `data/geology_points.geojson` | Point, 16 объектов | Опорные точки внутри полигонов | Производный слой, не полевые наблюдения |
-| `data/img042_modified.tif` | GeoTIFF, 3 канала | Исходный скан геологической карты | Передан пользователем; EPSG:32640 |
-| `data/geology_sheet.webp` | растровое web-изображение | Браузерная версия исходного GeoTIFF | Создана из `img042_modified.tif`, extent рассчитан из geotransform |
-| БПЛА HOT / OpenAerialMap | внешний XYZ / TiTiler | Беспилотная съёмка Freetown Urban with Sensitive Areas Blurred, DJI Mini 4 Pro, 22.10.2025, около 4 см/пиксель | HOT / OAM; не относится к Аскинскому району; CC-BY-4.0 |
-| Landsat GLS 2010 | внешний ArcGIS ImageServer | Исторические Landsat GLS около 2010 г., 30 м | Esri / USGS / NASA; временной фильтр слоя задан в приложении |
-| Landsat 8 | внешний ArcGIS ImageServer | Актуальная глобальная мозаика Landsat 8, 30 м | Esri / USGS / NASA |
-| SRTM | внешний WMS | Глобальная цифровая модель рельефа SRTM, ~90 м | SoDa WMS, 3 arc-second |
+| Файл | Тип / количество | Описание |
+|---|---:|---|
+| `geology_polygons.geojson` | Polygon, 16 | Исходные геологические полигоны Аскинского района; поле `tip`; категории окрашены по конечным пиксельным оттенкам эталонного PNG: N #F6F3D3; P1ar #F6D4B4; P1k #F5E2CF; P2u #F5E9DA; Q #ECE8D7; NULL #F4F6F7. |
+| `askinsky_district.geojson` | Polygon | Граница Аскинского района. |
+| `sample_points.geojson` | Point, 8 | Независимые учебные точки: 4 в Аскинском районе, 4 во второй временной учебной области; веб-карта переносит вторую группу к выбранной STAC-сцене. |
+| `sample_lines.geojson` | LineString, 6 | Независимые учебные линии: 3 в Аскинском районе, 3 во второй временной учебной области; веб-карта переносит вторую группу к выбранной STAC-сцене. |
+| `sample_polygons.geojson` | Polygon, 6 | Независимые учебные полигоны: 3 в Аскинском районе, 3 во второй временной учебной области; веб-карта переносит вторую группу к выбранной STAC-сцене. |
+| `uav_area_locator.geojson` | Polygon, 0 | Веб-карта создаёт ориентировочную точку для единственной выбранной записи Aksakshur, north field 01; точный footprint добавляется только из подтверждённого HOT STAC item. |
+| `uav_scene_center.geojson` | Point, 0 | Пустой динамический слой; точка создаётся только внутри реального footprint выбранного HOT STAC item. |
+| `img042_modified.tif` | GeoTIFF | Геологический растр исходного проекта QGIS, EPSG:32640. |
+| `geology_sheet.webp` | WebP | Перепроецированная версия геологического растра для OpenLayers, EPSG:3857. |
+| `study_areas.json` | JSON | Координатные области Аскинского района и ориентировочная область навигации к каталожной записи БПЛА. |
 
-## Цветовая символика QGIS
+## Важное различие
 
-Категории исходного поля `tip` и исходные цвета: `N=#FAEE93`, `P1ar=#FA993B`, `P1k=#F8C087`, `P2u=#F7D2A6`, `Q=#DECFA0`, `NULL=#ECEC44`. Исходная прозрачность символов — 0.355; цвет контура — `#232323`; обводка сплошная.
+Учебные точки, линии и полигоны — самостоятельные демонстрационные объекты, созданные независимо от геологических полигонов. Они не обозначают полевые наблюдения, геологические границы, разломы или иные реальные объекты. Геологическим исходным векторным слоем является только `geology_polygons.geojson`.
 
-## Внешние источники
-
-- HOT / OpenAerialMap: `https://tiles.imagery.hotosm.org/raster/collections/openaerialmap/items/69075f1de47603686de24fe8/tiles/WebMercatorQuad/{z}/{x}/{y}?assets=visual&expression=b1;b2;b3&rescale=0,255&nodata=0`
-- Landsat GLS: `https://landsat2.arcgis.com/arcgis/rest/services/LandsatGLS/MS/ImageServer`
-- Landsat 8: `https://landsat.arcgis.com/arcgis/rest/services/Landsat8_Views/ImageServer`
-- SRTM WMS: `https://geoserver.webservice-energy.org/geoserver/mapserv/ows` (WMS 1.3.0, layer `srtm`)
-- Copernicus Browser: `https://browser.dataspace.copernicus.eu/`
-
-Внешние источники отображаются при наличии интернет-подключения. Сам GeoTIFF БПЛА не включён в ZIP: исходный COG не включён в архив; подключён потоковый сервис тайлов HOT/OpenAerialMap.
+Примечание: статические файлы uav_area_locator.geojson и uav_scene_center.geojson не содержат выдуманного footprint. Веб-карта создаёт ориентировочную точку Aksakshur при резервном режиме; точная геометрия добавляется только из подтверждённого HOT STAC item.

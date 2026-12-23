@@ -1,25 +1,64 @@
 {
-  "module": "Геологическое и геоморфологическое картографирование",
-  "entry": "module.html",
-  "integration": "top navigation in index.html, info.html, about.html",
-  "static_checks": {
-    "javascript_syntax": "passed: node --check module.js",
-    "css_parse": "passed: tinycss2; no parse errors",
-    "html_ids": "passed: no duplicate ids; all module.js id references exist",
-    "local_assets": "passed: all local href/src references exist",
-    "geojson": {
-      "geology_polygons.geojson": 16,
-      "geology_lines.geojson": 28,
-      "geology_points.geojson": 16,
-      "askinsky_district.geojson": 1
-    },
-    "quiz": "6 questions with answer checking and feedback",
-    "digitizing": "point, line and polygon draw tools; export to GeoJSON"
+  "version": "15.0",
+  "module_page": "module.html",
+  "local_data": {
+    "geology_polygons.geojson": 16,
+    "sample_lines.geojson": 6,
+    "sample_points.geojson": 8,
+    "sample_polygons.geojson": 6
   },
-  "limitations": [
-    "A live browser visual test could not be completed in this environment because navigation to the local test server is blocked by the browser runtime.",
-    "OpenLayers, fonts and XYZ background tiles require internet access.",
-    "User-created geomorphological features are educational digitizing outputs, not field-verified observations or an official geomorphological map.",
-    "The profile diagram is schematic and not measured from a DEM."
-  ]
+  "independent_sample_layers": {
+    "sample_points.geojson": {
+      "askino": 4,
+      "uav": 4
+    },
+    "sample_lines.geojson": {
+      "askino": 3,
+      "uav": 3
+    },
+    "sample_polygons.geojson": {
+      "askino": 3,
+      "uav": 3
+    }
+  },
+  "no_geology_derived_point_or_line_files": true,
+  "test_status": "source syntax/GeoJSON/QGIS and geometry checks; browser visual test blocked by environment",
+  "palette_source": "images/geology_preview.png",
+  "web_and_qgis_palette_match": true,
+  "uav_locator_is_exact_footprint": false,
+  "uav_imagery_service": "official HOT / OpenAerialMap global TMS, z0-22; z14+ real imagery mosaic",
+  "hot_stac_search": {
+    "endpoint": "https://api.imagery.hotosm.org/stac/search",
+    "request": "GET bbox + collection; client-side oam:platform_type=uav filter",
+    "platform_filter": "oam:platform_type = uav",
+    "radii_degrees": [
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "max_pages_per_window": 60,
+    "status": "GET-first logic implemented; live API request not independently executed in offline build runtime"
+  },
+  "copernicus_uav_link": "resolves selected Aksakshur, north field 01 item first and targets its footprint interior point when available",
+  "qgis_stac_behavior": "static reserve locator; browser-side dynamic STAC search is performed by app.js",
+  "uav_fallback": "Aksakshur, north field 01 catalogue UAV site; HOT global imagery mosaic z14+; approximate navigation point only, no fabricated footprint",
+  "hot_scene_selection": "official HOT STAC item only; exact geometry and per-item tiles",
+  "hot_root_cause_fixed": "Prior global TMS maxZoom=13 suppressed real imagery at z14+; raised to 22 in web app, stages and QGIS",
+  "uav_candidate": {
+    "title": "Aksakshur, north field 01",
+    "date": "2025-06-07",
+    "platform": "uav",
+    "sensor": "DJI Mini 3 Pro",
+    "gsd_cm": 5.0,
+    "license": "CC BY 4.0",
+    "navigation_point_lonlat": [
+      53.18912,
+      56.44161
+    ],
+    "point_is_exact_footprint": false,
+    "approx_distance_from_askino_center_km": 220
+  }
 }

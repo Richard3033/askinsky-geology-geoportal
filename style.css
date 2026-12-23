@@ -59,3 +59,9 @@
 .map-legend-chip{left:15px;right:auto;top:auto;bottom:44px;max-width:min(360px,45%)}
 @media(max-width:900px){.ol-zoom{left:227px!important}}
 @media(max-width:650px){.ol-zoom{top:68px!important;left:calc(min(205px,58vw) + 18px)!important}.ol-full-screen{right:10px!important;bottom:46px!important}.map-legend-chip{left:8px;right:auto;bottom:42px;max-width:42%}}
+
+/* Context label shown after jumping to the HOT/OpenAerialMap UAV scene. */
+.uav-context-badge{position:absolute;left:14px;bottom:62px;z-index:8;max-width:min(520px,calc(100% - 28px));padding:8px 11px;border:1px solid rgba(255,255,255,.42);border-radius:8px;background:rgba(15,35,48,.92);color:#fff;font-size:11px;line-height:1.45;box-shadow:0 3px 14px rgba(0,0,0,.24)}
+.uav-context-badge[hidden]{display:none}
+
+.uav-context-badge a{color:#7ee6ed;text-decoration:underline;text-underline-offset:2px}.uav-context-badge strong{color:#ffffff;font-size:12px}
